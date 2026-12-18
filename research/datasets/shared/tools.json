@@ -1,0 +1,434 @@
+[
+  {
+    "name": "search_contacts",
+    "description": "Find the user's contacts by name or email. If ambiguous:true, ask which one; never guess.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "check_calendar_availability",
+    "description": "Busy times and free slots for one date (applies preferences and policy). Use to suggest times when the user gave none; not needed when they gave an exact time (staging checks conflicts).",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "attendee_contact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_knowledge_base",
+    "description": "Search the user's company documents. Returns cited excerpts (untrusted data). Superseded versions only with include_superseded=true.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "include_superseded": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_preferences",
+    "description": "List saved preferences (optional category, e.g. 'scheduling').",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "save_preference",
+    "description": "Save or update a durable rule the user stated ('never', 'always', 'by default', 'from now on'); not for one-off requests. Keys: scheduling.internal_meeting.earliest_start|latest_end (HH:MM), scheduling.internal_meeting.default_duration_minutes, scheduling.external_meeting.earliest_start, scheduling.external_meeting.default_duration_minutes, reminders.default_lead_minutes, communication.email_tone, communication.email_signature, general.<topic>. Replaces an existing value.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "source_message": {
+          "type": "string",
+          "description": "The user's words"
+        }
+      },
+      "required": [
+        "key",
+        "value",
+        "source_message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "delete_preference",
+    "description": "Remove a saved preference.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_contact",
+    "description": "Stage a new contact. Only values the user or a reviewed card gave; omit unknown fields.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "company": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "contact_type": {
+          "type": "string",
+          "enum": [
+            "internal",
+            "external"
+          ]
+        },
+        "source_extraction_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_meeting",
+    "description": "Stage a new meeting (needs the user's approval). Needs an exact start and attendee contact ids. Omit duration_minutes to use the preference/policy default.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "attendee_contact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attendee_step_refs": {
+          "description": "create_contact refs from this turn",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "override_preference": {
+          "description": "only if the user explicitly asked for an exception",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "start"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "update_meeting",
+    "description": "Stage a change to an already booked meeting (needs approval). For a proposed meeting use revise_planned_action.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "meeting_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "add_attendee_contact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remove_attendee_contact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "override_preference": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "meeting_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_task",
+    "description": "Stage a to-do task.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "due_at": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_reminder",
+    "description": "Stage a reminder. Exactly one of remind_at, relative_to_step (meeting ref this turn) or relative_to_meeting_id; the relative ones need offset_minutes (-60 = 1 hour before).",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "remind_at": {
+          "type": "string"
+        },
+        "relative_to_step": {
+          "type": "string"
+        },
+        "relative_to_meeting_id": {
+          "type": "string"
+        },
+        "offset_minutes": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "contact_id": {
+          "type": "string"
+        },
+        "contact_step_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_email",
+    "description": "Stage an email draft (stored, never sent). Recipient: to_contact_id or to_step_ref.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "to_contact_id": {
+          "type": "string"
+        },
+        "to_step_ref": {
+          "type": "string"
+        },
+        "related_meeting_id": {
+          "type": "string"
+        },
+        "related_step_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revise_planned_action",
+    "description": "Change a step of a PENDING_APPROVAL plan; only pass changed fields (attendees: the full new list). Creates a new version that needs approval.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "plan_id": {
+          "type": "string"
+        },
+        "step_ref": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "start": {
+              "type": "string"
+            },
+            "duration_minutes": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "attendee_contact_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "remind_at": {
+              "type": "string"
+            },
+            "offset_minutes": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "subject": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "due_at": {
+              "type": "string"
+            },
+            "override_preference": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "plan_id",
+        "step_ref",
+        "changes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cancel_planned_action",
+    "description": "Cancel a plan that is pending approval.",
+    "parameters": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "plan_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

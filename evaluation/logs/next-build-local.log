@@ -1,0 +1,53 @@
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 447ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 16.7s
+  Running TypeScript ...
+  Finished TypeScript in 18.5s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/16) ...
+  Generating static pages using 3 workers (4/16) 
+  Generating static pages using 3 workers (8/16) 
+  Generating static pages using 3 workers (12/16) 
+✓ Generating static pages using 3 workers (16/16) in 746ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/me
+├ ƒ /api/backend/[...path]
+├ ƒ /api/chat
+├ ƒ /api/health
+├ ƒ /api/knowledge/index
+├ ƒ /api/knowledge/search
+├ ƒ /api/providers
+├ ƒ /api/providers/active
+├ ƒ /api/providers/test
+├ ƒ /api/vision/card
+├ ƒ /assistant
+├ ƒ /calendar
+├ ƒ /contacts
+├ ƒ /conversations
+├ ƒ /dashboard
+├ ƒ /dev
+├ ƒ /drafts
+├ ƒ /knowledge
+├ ○ /login
+├ ƒ /memory
+├ ƒ /settings
+└ ƒ /tasks
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

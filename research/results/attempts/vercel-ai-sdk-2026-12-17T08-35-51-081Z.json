@@ -1,0 +1,36 @@
+{
+  "approach": "A: Vercel AI SDK 7.1.10",
+  "model": "gemini/gemini-3.8-flash",
+  "settings": {
+    "thinkingLevel": "low",
+    "temperature": "provider default",
+    "maxSteps": 10,
+    "maxRetries": 2
+  },
+  "run_at": "2026-12-17T08:35:51.082Z",
+  "results": [
+    {
+      "scenario": "S01",
+      "category": "single action",
+      "conversation_id": "34e425f9-9b67-46f7-b3dd-f307abf178ca",
+      "turns": [
+        {
+          "user": "Add a task to send the Q2 budget report by Friday.",
+          "text": "",
+          "latency_ms": 90019,
+          "llm_calls": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "finish_reason": "error",
+          "tool_calls": [],
+          "error": {
+            "code": "TIMEOUT",
+            "message": "The AI provider did not respond in time."
+          }
+        }
+      ],
+      "final_plans": [],
+      "preferences_after": []
+    }
+  ]
+}

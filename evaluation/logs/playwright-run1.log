@@ -1,0 +1,81 @@
+
+Running 16 tests using 1 worker
+
+  ok  1 [chrome] › e2e\app.spec.ts:5:1 › unauthenticated visitors are sent to the login page (2.6s)
+  ok  2 [chrome] › e2e\app.spec.ts:10:1 › wrong password is rejected without revealing which field was wrong (2.2s)
+  ok  3 [chrome] › e2e\app.spec.ts:19:1 › each user sees only their own contacts (12.1s)
+  ok  4 [chrome] › e2e\app.spec.ts:34:1 › a preference can be saved, superseded and deleted from the Memory page (8.1s)
+  ok  5 [chrome] › e2e\app.spec.ts:55:1 › a meeting plan runs only after the user approves it in the UI (7.8s)
+  ok  6 [chrome] › e2e\app.spec.ts:98:1 › an edited plan needs re-approval and old approvals are rejected (6.7s)
+  ok  7 [chrome] › e2e\ui.spec.ts:39:1 › login page: password visibility toggle and client-side validation (2.5s)
+  x   8 [chrome] › e2e\ui.spec.ts:56:1 › every page renders without console errors (light and dark) (49.6s)
+  ok  9 [chrome] › e2e\ui.spec.ts:75:1 › dashboard shows real counts and links to the right pages (5.8s)
+  ok 10 [chrome] › e2e\ui.spec.ts:86:1 › theme toggle and sidebar collapse are functional and persisted (7.8s)
+  ok 11 [chrome] › e2e\ui.spec.ts:104:1 › assistant: suggestions fill the input, conversation list and new chat work (6.4s)
+  ok 12 [chrome] › e2e\ui.spec.ts:120:1 › contacts: search, type filter and sorting (5.3s)
+  ok 13 [chrome] › e2e\ui.spec.ts:137:1 › user A never sees user B's private document (ORCHID-472) (9.7s)
+  ok 14 [chrome] › e2e\ui.spec.ts:152:3 › mobile › navigation sheet works on a phone-sized screen (4.2s)
+  ok 15 [chrome] › e2e\ui.spec.ts:166:3 › reduced motion › pages render fully with prefers-reduced-motion (3.8s)
+  ok 16 [chrome] › e2e\ui.spec.ts:185:1 › keyboard: the login form can be completed with the keyboard only (1.9s)
+
+
+  1) [chrome] › e2e\ui.spec.ts:56:1 › every page renders without console errors (light and dark) ───
+
+    Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    + ]
+
+      70 |     }
+      71 |   }
+    > 72 |   expect(errors, errors.join("\n")).toEqual([]);
+         |                                     ^
+      73 | });
+      74 |
+      75 | test("dashboard shows real counts and links to the right pages", async ({ page, request }) => {
+        at D:\Axis_AI_Assistant\frontend\e2e\ui.spec.ts:72:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ui-every-page-renders-without-console-errors-light-and-dark--chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ui-every-page-renders-without-console-errors-light-and-dark--chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ui-every-page-renders-without-console-errors-light-and-dark--chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ui-every-page-renders-without-console-errors-light-and-dark--chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chrome] › e2e\ui.spec.ts:56:1 › every page renders without console errors (light and dark) ────
+  15 passed (2.4m)

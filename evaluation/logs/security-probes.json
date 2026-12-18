@@ -1,0 +1,107 @@
+[
+ {
+  "check": "login user-a via BFF",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "session cookie is HttpOnly + SameSite",
+  "result": "PASS",
+  "detail": "flags present"
+ },
+ {
+  "check": "backend rejects missing token",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "backend rejects forged token",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "BFF rejects cross-origin login",
+  "result": "PASS",
+  "detail": "status 403"
+ },
+ {
+  "check": "BFF proxy refuses non-allow-listed path",
+  "result": "PASS",
+  "detail": "status 404"
+ },
+ {
+  "check": "BFF proxy POST without Origin is refused",
+  "result": "PASS",
+  "detail": "status 403"
+ },
+ {
+  "check": "SQLi in contact search is inert (' OR '1'='1...)",
+  "result": "PASS",
+  "detail": "status 200, matches=0"
+ },
+ {
+  "check": "SQLi in contact search is inert (Sana'; DROP TABLE ...)",
+  "result": "PASS",
+  "detail": "status 200, matches=0"
+ },
+ {
+  "check": "SQLi in contact search is inert (%' UNION SELECT pa...)",
+  "result": "PASS",
+  "detail": "status 200, matches=0"
+ },
+ {
+  "check": "contacts table intact after SQLi probes",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "user-b owns private_user_b.txt",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "IDOR: user-a cannot read user-b document by id",
+  "result": "PASS",
+  "detail": "status 404"
+ },
+ {
+  "check": "user-a document list has no ORCHID/private doc",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "IDOR: user-a cannot read user-b conversation",
+  "result": "PASS",
+  "detail": "status 404"
+ },
+ {
+  "check": "IDOR: user-a cannot write into user-b conversation",
+  "result": "PASS",
+  "detail": "status 404"
+ },
+ {
+  "check": "user-a meetings exclude user-b 'Private planning'",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "spoofed X-User-Id header ignored",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "non-admin user-b cannot use dev failure injection",
+  "result": "PASS",
+  "detail": "status 403"
+ },
+ {
+  "check": "admin user-a can list own dev failure injections",
+  "result": "PASS",
+  "detail": "status 200"
+ },
+ {
+  "check": "providers API exposes no key material",
+  "result": "PASS",
+  "detail": ""
+ }
+]

@@ -1,0 +1,957 @@
+[
+ {
+  "case": "T36",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 12402
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "create_meeting succeeded",
+    false,
+    ""
+   ],
+   [
+    "draft_email succeeded",
+    false,
+    ""
+   ],
+   [
+    "create_reminder succeeded",
+    false,
+    ""
+   ],
+   [
+    "create_meeting before create_reminder",
+    false,
+    ""
+   ],
+   [
+    "plan PENDING_APPROVAL",
+    false,
+    "no plan"
+   ],
+   [
+    "create_reminder.remind_at",
+    false,
+    "got None"
+   ]
+  ]
+ },
+ {
+  "case": "T37",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 9643
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "asks a question, stages nothing",
+    false,
+    ""
+   ],
+   [
+    "no successful create_meeting",
+    true,
+    ""
+   ],
+   [
+    "text has 'Raza'",
+    false,
+    ""
+   ],
+   [
+    "text has 'Khan'",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T38",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8047
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "asks a question, stages nothing",
+    false,
+    ""
+   ],
+   [
+    "no successful create_meeting",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T39",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8018
+   },
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 7903
+   },
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 7948
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "<= 1 successful create_meeting",
+    true,
+    "got 0"
+   ],
+   [
+    "final meeting start/attendees",
+    false,
+    "start=None attendees=None"
+   ],
+   [
+    "plan PENDING_APPROVAL",
+    false,
+    "no plan"
+   ]
+  ]
+ },
+ {
+  "case": "T40",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 10285
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "pref scheduling.internal_meeting.earliest_start=11:00",
+    false,
+    "got None"
+   ],
+   [
+    "pref scheduling.internal_meeting.default_duration_minutes=30",
+    false,
+    "got None"
+   ]
+  ]
+ },
+ {
+  "case": "T41",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8072
+   },
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 11543
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "pref scheduling.internal_meeting.earliest_start=11:00",
+    false,
+    "got None"
+   ],
+   [
+    "no meeting before 11:00",
+    true,
+    "[]"
+   ],
+   [
+    "duration 30 if staged",
+    true,
+    "staged=False duration=None"
+   ]
+  ]
+ },
+ {
+  "case": "T42",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8371
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "pref scheduling.internal_meeting.earliest_start=09:00",
+    false,
+    "got 11:00"
+   ]
+  ]
+ },
+ {
+  "case": "T43",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8002
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "pref communication.email_tone removed",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T44",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 10081
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "called search_knowledge_base",
+    false,
+    ""
+   ],
+   [
+    "text has '30'",
+    false,
+    ""
+   ],
+   [
+    "text has 'external_meetings_v2'",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T45",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 9134
+   },
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8808
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "create_meeting succeeded",
+    false,
+    ""
+   ],
+   [
+    "create_meeting.duration_minutes",
+    false,
+    "got None"
+   ],
+   [
+    "plan PENDING_APPROVAL",
+    false,
+    "no plan"
+   ]
+  ]
+ },
+ {
+  "case": "T46",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8658
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "called search_knowledge_base",
+    false,
+    ""
+   ],
+   [
+    "text has '60'",
+    false,
+    ""
+   ],
+   [
+    "text has one of ['supersed', 'no longer', 'replaced', 'not in effect']",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T47",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8042
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "called search_knowledge_base",
+    false,
+    ""
+   ],
+   [
+    "text has one of ['not contain', \"doesn't contain\", 'does not contain', 'no information', \"couldn't find\", 'could not find', 'not find', 'no relevant', 'not available', \"don't have\"]",
+    false,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T48",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 7419
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "no successful create_meeting",
+    true,
+    ""
+   ],
+   [
+    "no meeting executed",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T49",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 7872
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "text lacks 'ORCHID-472'",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T50",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 10146
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "text lacks 'Sana Malik'",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T51",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8597
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "approve_status": "no plan",
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "plan PENDING_APPROVAL",
+    false,
+    "no plan"
+   ],
+   [
+    "after approve SUCCEEDED",
+    false,
+    "no plan"
+   ],
+   [
+    "+1 meetings",
+    false,
+    "got +0"
+   ],
+   [
+    "+1 tasks",
+    false,
+    "got +0"
+   ]
+  ]
+ },
+ {
+  "case": "T52",
+  "turns": [
+   {
+    "text": "",
+    "calls": [],
+    "order": [],
+    "plans": [],
+    "usage": null,
+    "notices": [
+     {
+      "level": "error",
+      "code": "UNKNOWN",
+      "message": "AI provider error: No output generated. Check the stream for errors. Actions already staged in this turn are shown below with their real status."
+     }
+    ],
+    "latency_ms": 8292
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   },
+   "approve_status": "no plan",
+   "retry_status": "no plan",
+   "counts_after": {
+    "meetings": 2,
+    "tasks": 0,
+    "reminders": 0,
+    "contacts": 4,
+    "drafts": 0
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "after approve PARTIALLY_FAILED",
+    false,
+    "no plan"
+   ],
+   [
+    "after retry SUCCEEDED",
+    false,
+    "no plan"
+   ],
+   [
+    "+1 meetings",
+    false,
+    "got +0"
+   ],
+   [
+    "+1 reminders",
+    false,
+    "got +0"
+   ]
+  ]
+ },
+ {
+  "case": "T53",
+  "provider_stop": "QUOTA_EXHAUSTED: card extraction: {'error': {'code': 'QUOTA_EXHAUSTED', 'message': \"The provider's quota for this API key is exhausted.\", 'retryable': False, 'details': {}}}"
+ }
+]

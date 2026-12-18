@@ -1,0 +1,98 @@
+{
+  "label": "baseline",
+  "script": "baseline",
+  "model": "gemini-3.8-flash",
+  "measured_at": "2026-12-17T09:22:52.938Z",
+  "method": "Gemini countTokens on the exact request bodies built by the AI SDK; scripted responses",
+  "calls": [
+    {
+      "turn": 1,
+      "call": 1,
+      "input_tokens": 3912,
+      "system_tokens": 1158,
+      "tool_schema_tokens": 2728
+    },
+    {
+      "turn": 1,
+      "call": 2,
+      "input_tokens": 4013,
+      "system_tokens": null,
+      "tool_schema_tokens": null
+    },
+    {
+      "turn": 1,
+      "call": 3,
+      "input_tokens": 4811,
+      "system_tokens": null,
+      "tool_schema_tokens": null
+    },
+    {
+      "turn": 1,
+      "call": 4,
+      "input_tokens": 5089,
+      "system_tokens": null,
+      "tool_schema_tokens": null
+    },
+    {
+      "turn": 1,
+      "call": 5,
+      "input_tokens": 5288,
+      "system_tokens": null,
+      "tool_schema_tokens": null
+    },
+    {
+      "turn": 1,
+      "call": 6,
+      "input_tokens": 5505,
+      "system_tokens": null,
+      "tool_schema_tokens": null
+    },
+    {
+      "turn": 2,
+      "call": 1,
+      "input_tokens": 5247,
+      "system_tokens": 1383,
+      "tool_schema_tokens": 2728
+    },
+    {
+      "turn": 2,
+      "call": 2,
+      "input_tokens": 6236,
+      "system_tokens": null,
+      "tool_schema_tokens": null
+    },
+    {
+      "turn": 3,
+      "call": 1,
+      "input_tokens": 5636,
+      "system_tokens": 1383,
+      "tool_schema_tokens": 2728
+    },
+    {
+      "turn": 3,
+      "call": 2,
+      "input_tokens": 6228,
+      "system_tokens": null,
+      "tool_schema_tokens": null
+    }
+  ],
+  "per_turn": [
+    {
+      "turn": 1,
+      "calls": 6,
+      "input_tokens": 28618
+    },
+    {
+      "turn": 2,
+      "calls": 2,
+      "input_tokens": 11483
+    },
+    {
+      "turn": 3,
+      "calls": 2,
+      "input_tokens": 11864
+    }
+  ],
+  "total_input_tokens": 51965,
+  "total_calls": 10
+}

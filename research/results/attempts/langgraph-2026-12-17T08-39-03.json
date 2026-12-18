@@ -1,0 +1,36 @@
+{
+  "approach": "B: LangGraph 1.3.4 + langchain-google-genai 4.6.0",
+  "model": "gemini/gemini-3.8-flash",
+  "settings": {
+    "thinkingLevel": "low",
+    "temperature": "provider default",
+    "maxSteps": 10,
+    "maxRetries": 2
+  },
+  "run_at": "2026-12-17T08:39:03.455521+00:00",
+  "results": [
+    {
+      "scenario": "S01",
+      "category": "single action",
+      "conversation_id": "d2985cca-ea57-4568-85fb-b5d3e4622de9",
+      "turns": [
+        {
+          "user": "Add a task to send the Q2 budget report by Friday.",
+          "text": "",
+          "latency_ms": 181038,
+          "llm_calls": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "finish_reason": "error",
+          "tool_calls": [],
+          "error": {
+            "code": "ERROR",
+            "message": "GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+          }
+        }
+      ],
+      "final_plans": [],
+      "preferences_after": []
+    }
+  ]
+}

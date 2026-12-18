@@ -1,0 +1,14 @@
+{
+ "generated_at": "2026-12-17T14-44-50",
+ "by_mode": {
+  "deterministic": {
+   "PASS": 35
+  },
+  "live_gemini": {
+   "NOT RUN": 19
+  },
+  "live_openai": {
+   "NOT RUN": 1
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "approach": "A: Vercel AI SDK 7.1.10",
+  "model": "gemini/gemini-3.8-flash",
+  "settings": {
+    "thinkingLevel": "low",
+    "temperature": "provider default",
+    "maxSteps": 10,
+    "maxRetries": 2,
+    "planToolCalls": "serialised in call order"
+  },
+  "run_at": "2026-12-17T14:04:12.436Z",
+  "complete": false,
+  "remaining": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+  ],
+  "stopped_by_provider": {
+    "code": "QUOTA_EXHAUSTED",
+    "message": "The provider's quota for this API key is exhausted."
+  },
+  "results": []
+}

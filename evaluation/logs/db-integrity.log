@@ -1,0 +1,16 @@
+alembic head | 0002_step_preview
+extension vector installed | 1
+overlap exclusion constraint present | 1
+foreign keys not validated (expect 0) | 0
+meetings overlapping for same user (expect 0) | 0
+attendee contact owned by another user (expect 0) | 0
+steps whose plan belongs to another user (expect 0) | 0
+messages in conversation of another user (expect 0) | 0
+chunks with wrong embedding dims (expect 0) | 0
+more than one active value per preference key (expect 0) | 0
+steps with more than one successful execution (expect 0) | 0
+duplicate step idempotency keys (expect 0) | 0
+chunks owned differently from their document (expect 0) | 0
+meetings with end <= start (expect 0) | 0
+users | 2
+documents per user | user-a=3, user-b=1

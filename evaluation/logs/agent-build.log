@@ -1,0 +1,247 @@
+﻿==> Building images
+.\agent :  Image axis-ai-assistant-backend Building 
+At line:1 char:624
++ ... Assistant'; .\agent start -Build *> evaluation\logs\agent-build.log;  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image axis-ai-...ckend Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image axis-ai-assistant-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.02kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from backend.Dockerfile
+#2 transferring dockerfile: 962B 0.1s done
+#2 DONE 0.1s
+
+#3 [frontend internal] load build definition from frontend.Dockerfile
+#3 transferring dockerfile: 948B 0.1s done
+#3 DONE 0.1s
+
+#4 [backend internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.3s
+
+#5 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#5 ...
+
+#6 [backend internal] load .dockerignore
+#6 transferring context: 321B 0.0s done
+#6 DONE 0.0s
+
+#7 [backend internal] load build context
+#7 DONE 0.0s
+
+#8 [backend 1/7] FROM docker.io/library/python:3.11-slim@sha256:cce12316475d7d56d605f76e1d811d0dc4e7227f2d4afd29951521264f504ff8
+#8 resolve docker.io/library/python:3.11-slim@sha256:cce12316475d7d56d605f76e1d811d0dc4e7227f2d4afd29951521264f504ff8 0.1s done
+#8 DONE 0.1s
+
+#7 [backend internal] load build context
+#7 transferring context: 39.76kB 0.1s done
+#7 DONE 0.1s
+
+#9 [backend 2/7] WORKDIR /app/backend
+#9 CACHED
+
+#10 [backend 3/7] COPY backend/pyproject.toml backend/requirements.lock.txt ./
+#10 CACHED
+
+#11 [backend 4/7] RUN mkdir app && touch app/__init__.py  && pip install -c requirements.lock.txt .  && rm -rf app
+#11 CACHED
+
+#5 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#5 ...
+
+#12 [backend 5/7] COPY backend/ ./
+#12 DONE 0.3s
+
+#13 [backend 6/7] COPY AI_Engineering_Assessment/ /app/AI_Engineering_Assessment/
+#13 DONE 0.2s
+
+#5 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#5 DONE 3.0s
+
+#14 [backend 7/7] RUN useradd --create-home --uid 10001 app && chown -R app /app
+#14 ...
+
+#6 [frontend internal] load .dockerignore
+#6 transferring context: 321B 0.0s done
+#6 DONE 0.0s
+
+#15 [frontend internal] load build context
+#15 DONE 0.0s
+
+#16 [frontend deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#16 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.1s done
+#16 DONE 0.1s
+
+#15 [frontend internal] load build context
+#15 transferring context: 345.51kB 0.2s done
+#15 DONE 0.2s
+
+#17 [frontend deps 2/4] WORKDIR /app/frontend
+#17 CACHED
+
+#18 [frontend deps 3/4] COPY frontend/package.json frontend/package-lock.json ./
+#18 CACHED
+
+#19 [frontend deps 4/4] RUN npm ci --no-audit --no-fund
+#19 CACHED
+
+#20 [frontend build 3/5] COPY --from=deps /app/frontend/node_modules ./node_modules
+#20 CACHED
+
+#21 [frontend build 4/5] COPY frontend/ ./
+#21 ...
+
+#14 [backend 7/7] RUN useradd --create-home --uid 10001 app && chown -R app /app
+#14 DONE 2.6s
+
+#22 [backend] exporting to image
+#22 exporting layers
+#22 ...
+
+#21 [frontend build 4/5] COPY frontend/ ./
+#21 DONE 0.6s
+
+#23 [frontend build 5/5] RUN npm run build
+#23 ...
+
+#22 [backend] exporting to image
+#22 exporting layers 0.7s done
+#22 exporting manifest sha256:f1cad290ad4c1e051d3f2849639793e54ee29393fec1965e39fc30ff263c0d15 0.0s done
+#22 exporting config sha256:a7cc73a8629926f9e5177ef58c44f4df1e52c784f22b66cee5d9a631d8e39839 0.0s done
+#22 exporting attestation manifest sha256:06ee0ceaa263ab47ef20ece87e5878226b19dfeef314d35b8364ce53564c6bc6 0.0s done
+#22 exporting manifest list sha256:9c895bc7f28aae6be714d6b472f8d8c365a37d9bbf9f41b92e95c30e38f05e5b 0.0s done
+#22 naming to docker.io/library/axis-ai-assistant-backend:latest done
+#22 unpacking to docker.io/library/axis-ai-assistant-backend:latest 0.5s done
+#22 DONE 1.7s
+
+#23 [frontend build 5/5] RUN npm run build
+#23 ...
+
+#24 [backend] resolving provenance for metadata file
+#24 DONE 0.1s
+
+#23 [frontend build 5/5] RUN npm run build
+#23 3.212 
+#23 3.212 > frontend@0.1.0 build
+#23 3.212 > next build
+#23 3.212 
+#23 4.439 ▲ Next.js 16.5.3 (Turbopack)
+#23 4.851 ✓ Running next.config.ts took 407ms
+#23 4.906 
+#23 5.066   Creating an optimized production build ...
+#23 29.59 ✓ Compiled successfully in 24.5s
+#23 29.61   Running TypeScript ...
+#23 52.32   Finished TypeScript in 22.7s ...
+#23 52.33   Collecting page data using 3 workers ...
+#23 55.38   Generating static pages using 3 workers (0/18) ...
+#23 55.47   Generating static pages using 3 workers (4/18) 
+#23 56.00   Generating static pages using 3 workers (8/18) 
+#23 56.08   Generating static pages using 3 workers (13/18) 
+#23 56.55 ✓ Generating static pages using 3 workers (18/18) in 1167ms
+#23 56.58   Finalizing page optimization ...
+#23 57.75 
+#23 57.76 Route (app)
+#23 57.76 ┌ ○ /
+#23 57.76 ├ ○ /_not-found
+#23 57.76 ├ ƒ /api/auth/login
+#23 57.76 ├ ƒ /api/auth/logout
+#23 57.76 ├ ƒ /api/auth/me
+#23 57.76 ├ ƒ /api/auth/oauth/[provider]/callback
+#23 57.76 ├ ƒ /api/auth/oauth/[provider]/start
+#23 57.76 ├ ƒ /api/auth/oauth/providers
+#23 57.76 ├ ƒ /api/auth/register
+#23 57.76 ├ ƒ /api/backend/[...path]
+#23 57.76 ├ ƒ /api/chat
+#23 57.76 ├ ƒ /api/health
+#23 57.76 ├ ƒ /api/knowledge/index
+#23 57.76 ├ ƒ /api/knowledge/search
+#23 57.76 ├ ƒ /api/providers
+#23 57.76 ├ ƒ /api/providers/active
+#23 57.76 ├ ƒ /api/providers/test
+#23 57.76 ├ ƒ /api/vision/card
+#23 57.76 ├ ƒ /assistant
+#23 57.76 ├ ƒ /calendar
+#23 57.76 ├ ƒ /contacts
+#23 57.76 ├ ƒ /conversations
+#23 57.76 ├ ƒ /dashboard
+#23 57.76 ├ ƒ /dev
+#23 57.76 ├ ƒ /drafts
+#23 57.76 ├ ƒ /knowledge
+#23 57.76 ├ ○ /login
+#23 57.76 ├ ƒ /memory
+#23 57.76 ├ ○ /register
+#23 57.76 ├ ƒ /settings
+#23 57.76 └ ƒ /tasks
+#23 57.76 
+#23 57.76 
+#23 57.76 ƒ Proxy (Middleware)
+#23 57.76 
+#23 57.76 ○  (Static)   prerendered as static content
+#23 57.76 ƒ  (Dynamic)  server-rendered on demand
+#23 57.77 
+#23 57.86 npm notice
+#23 57.86 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#23 57.86 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#23 57.86 npm notice To update run: npm install -g npm@12.2.3
+#23 57.86 npm notice
+#23 DONE 58.1s
+
+#25 [frontend run 2/6] WORKDIR /app
+#25 CACHED
+
+#26 [frontend run 3/6] RUN addgroup -S app && adduser -S app -G app
+#26 CACHED
+
+#27 [frontend run 4/6] COPY --from=build --chown=app:app /app/frontend/.next/standalone ./
+#27 DONE 0.8s
+
+#28 [frontend run 5/6] COPY --from=build --chown=app:app /app/frontend/.next/static ./.next/static
+#28 DONE 0.2s
+
+#29 [frontend run 6/6] COPY --from=build --chown=app:app /app/frontend/public ./public
+#29 DONE 0.2s
+
+#30 [frontend] exporting to image
+#30 exporting layers
+#30 exporting layers 4.2s done
+#30 exporting manifest sha256:b400ce1c00e9e6bfe7ae6cd4787496b03ce09d345b962566b886af2770b7a992 0.0s done
+#30 exporting config sha256:263e03deb33632217733a860c38d6e91ec247ff3e61a957c65962a599333fa81 0.0s done
+#30 exporting attestation manifest sha256:b32aac40047a59c78d28a7a8655d3572a1f3f92fc5ca231ff6d46c9eab44d4e4
+#30 exporting attestation manifest sha256:b32aac40047a59c78d28a7a8655d3572a1f3f92fc5ca231ff6d46c9eab44d4e4 0.0s done
+#30 exporting manifest list sha256:50dd698e077deddcca33d7c287e622172c6eedb6ea70193d9f4aa7202f9864dc 0.0s done
+#30 naming to docker.io/library/axis-ai-assistant-frontend:latest done
+#30 unpacking to docker.io/library/axis-ai-assistant-frontend:latest
+#30 unpacking to docker.io/library/axis-ai-assistant-frontend:latest 1.7s done
+#30 DONE 6.2s
+
+#31 [frontend] resolving provenance for metadata file
+#31 DONE 0.1s
+ Image axis-ai-assistant-backend Built 
+ Image axis-ai-assistant-frontend Built 
+==> Starting db, backend, frontend
+ Container axis-ai-assistant-db-1 Running 
+ Container axis-ai-assistant-backend-1 Recreate 
+ Container axis-ai-assistant-backend-1 Recreated 
+ Container axis-ai-assistant-frontend-1 Recreate 
+ Container axis-ai-assistant-frontend-1 Recreated 
+ Container axis-ai-assistant-db-1 Waiting 
+ Container axis-ai-assistant-db-1 Healthy 
+ Container axis-ai-assistant-backend-1 Starting 
+ Container axis-ai-assistant-backend-1 Started 
+ Container axis-ai-assistant-backend-1 Waiting 
+ Container axis-ai-assistant-backend-1 Healthy 
+ Container axis-ai-assistant-frontend-1 Starting 
+ Container axis-ai-assistant-frontend-1 Started 
+==> Waiting for db, backend and frontend to become healthy
+  OK  All 3 services healthy
+
+  Axis AI Assistant is running
+  App        http://localhost:3000
+  API docs   http://localhost:8000/docs
+  Database   127.0.0.1:5432
+  Login      user-a / amina123   (or user-b / bilal123)
+  Stop with  .\agent stop
+

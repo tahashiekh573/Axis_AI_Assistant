@@ -1,0 +1,137 @@
+ Image axis-ai-assistant-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.00kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from frontend.Dockerfile
+#2 transferring dockerfile: 948B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 2.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 321B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [deps 1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#6 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 17.60kB 0.0s done
+#5 DONE 0.1s
+
+#7 [deps 2/4] WORKDIR /app/frontend
+#7 CACHED
+
+#8 [deps 3/4] COPY frontend/package.json frontend/package-lock.json ./
+#8 CACHED
+
+#9 [deps 4/4] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [build 3/5] COPY --from=deps /app/frontend/node_modules ./node_modules
+#10 CACHED
+
+#11 [build 4/5] COPY frontend/ ./
+#11 DONE 0.2s
+
+#12 [build 5/5] RUN npm run build
+#12 2.971 
+#12 2.971 > frontend@0.1.0 build
+#12 2.971 > next build
+#12 2.971 
+#12 4.049 ▲ Next.js 16.5.3 (Turbopack)
+#12 4.467 ✓ Running next.config.ts took 414ms
+#12 4.514 
+#12 4.619   Creating an optimized production build ...
+#12 47.29 ✓ Compiled successfully in 43s
+#12 47.30   Running TypeScript ...
+#12 79.32   Finished TypeScript in 32.0s ...
+#12 79.34   Collecting page data using 3 workers ...
+#12 82.13   Generating static pages using 3 workers (0/16) ...
+#12 82.63   Generating static pages using 3 workers (4/16) 
+#12 83.10   Generating static pages using 3 workers (8/16) 
+#12 83.18   Generating static pages using 3 workers (12/16) 
+#12 83.52 ✓ Generating static pages using 3 workers (16/16) in 1386ms
+#12 83.55   Finalizing page optimization ...
+#12 84.85 
+#12 84.85 Route (app)
+#12 84.85 ┌ ○ /
+#12 84.85 ├ ○ /_not-found
+#12 84.85 ├ ƒ /api/auth/login
+#12 84.85 ├ ƒ /api/auth/logout
+#12 84.85 ├ ƒ /api/auth/me
+#12 84.85 ├ ƒ /api/backend/[...path]
+#12 84.85 ├ ƒ /api/chat
+#12 84.85 ├ ƒ /api/health
+#12 84.85 ├ ƒ /api/knowledge/index
+#12 84.85 ├ ƒ /api/knowledge/search
+#12 84.85 ├ ƒ /api/providers
+#12 84.85 ├ ƒ /api/providers/active
+#12 84.85 ├ ƒ /api/providers/test
+#12 84.85 ├ ƒ /api/vision/card
+#12 84.85 ├ ƒ /assistant
+#12 84.85 ├ ƒ /calendar
+#12 84.85 ├ ƒ /contacts
+#12 84.85 ├ ƒ /conversations
+#12 84.85 ├ ƒ /dashboard
+#12 84.85 ├ ƒ /dev
+#12 84.85 ├ ƒ /drafts
+#12 84.85 ├ ƒ /knowledge
+#12 84.85 ├ ○ /login
+#12 84.85 ├ ƒ /memory
+#12 84.85 ├ ƒ /settings
+#12 84.85 └ ƒ /tasks
+#12 84.85 
+#12 84.85 
+#12 84.85 ƒ Proxy (Middleware)
+#12 84.85 
+#12 84.86 ○  (Static)   prerendered as static content
+#12 84.86 ƒ  (Dynamic)  server-rendered on demand
+#12 84.86 
+#12 84.91 npm notice
+#12 84.91 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#12 84.91 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#12 84.91 npm notice To update run: npm install -g npm@12.2.3
+#12 84.91 npm notice
+#12 DONE 85.1s
+
+#13 [run 2/6] WORKDIR /app
+#13 CACHED
+
+#14 [run 3/6] RUN addgroup -S app && adduser -S app -G app
+#14 CACHED
+
+#15 [run 4/6] COPY --from=build --chown=app:app /app/frontend/.next/standalone ./
+#15 DONE 1.8s
+
+#16 [run 5/6] COPY --from=build --chown=app:app /app/frontend/.next/static ./.next/static
+#16 DONE 0.5s
+
+#17 [run 6/6] COPY --from=build --chown=app:app /app/frontend/public ./public
+#17 DONE 0.3s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 6.6s done
+#18 exporting manifest sha256:d3fd60d2fefe8abdc94d202a0de95b06b8a822c821ac69b5e186152b4a7eaacf 0.1s done
+#18 exporting config sha256:28adb7cb01c25b5a553d3a00e601a93b91b1dbb4f42fc46e4b8749a02ce90ca0
+#18 exporting config sha256:28adb7cb01c25b5a553d3a00e601a93b91b1dbb4f42fc46e4b8749a02ce90ca0 0.1s done
+#18 exporting attestation manifest sha256:35ed21cd72fc9f627a4d5d9ffd076eebfe448bbf591c5108b80fdd5a5554a83b
+#18 exporting attestation manifest sha256:35ed21cd72fc9f627a4d5d9ffd076eebfe448bbf591c5108b80fdd5a5554a83b 0.1s done
+#18 exporting manifest list sha256:99c391452a85f23895d4e93f922d4fdbed7b076d21c66eea264a1a63a41d6bf3
+#18 exporting manifest list sha256:99c391452a85f23895d4e93f922d4fdbed7b076d21c66eea264a1a63a41d6bf3 0.2s done
+#18 naming to docker.io/library/axis-ai-assistant-frontend:latest
+#18 naming to docker.io/library/axis-ai-assistant-frontend:latest done
+#18 unpacking to docker.io/library/axis-ai-assistant-frontend:latest
+#18 unpacking to docker.io/library/axis-ai-assistant-frontend:latest 2.0s done
+#18 DONE 9.2s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image axis-ai-assistant-frontend Built 

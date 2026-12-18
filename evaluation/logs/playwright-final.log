@@ -1,0 +1,31 @@
+﻿
+Running 18 tests using 1 worker
+
+node.exe : (node:9456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:9456) War... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chrome] › e2e\app.spec.ts:5:1 › unauthenticated visitors are sent to the login page (2.3s)
+  ok  2 [chrome] › e2e\app.spec.ts:10:1 › wrong password is rejected without revealing which field was wrong (2.5s)
+  ok  3 [chrome] › e2e\app.spec.ts:19:1 › each user sees only their own contacts (10.6s)
+  ok  4 [chrome] › e2e\app.spec.ts:34:1 › a preference can be saved, superseded and deleted from the Memory page (6.6s)
+  ok  5 [chrome] › e2e\app.spec.ts:55:1 › a meeting plan runs only after the user approves it in the UI (6.7s)
+  ok  6 [chrome] › e2e\app.spec.ts:98:1 › an edited plan needs re-approval and old approvals are rejected (5.8s)
+  ok  7 [chrome] › e2e\ui.spec.ts:39:1 › login page: password visibility toggle and client-side validation (2.6s)
+  ok  8 [chrome] › e2e\ui.spec.ts:56:1 › every page renders without console errors (light and dark) (38.4s)
+  ok  9 [chrome] › e2e\ui.spec.ts:75:1 › dashboard shows real counts and links to the right pages (4.4s)
+  ok 10 [chrome] › e2e\ui.spec.ts:86:1 › theme toggle and sidebar collapse are functional and persisted (6.5s)
+  ok 11 [chrome] › e2e\ui.spec.ts:104:1 › assistant: suggestions fill the input, conversation list and new chat work (6.1s)
+  ok 12 [chrome] › e2e\ui.spec.ts:120:1 › contacts: search, type filter and sorting (4.8s)
+  ok 13 [chrome] › e2e\ui.spec.ts:137:1 › user A never sees user B's private document (ORCHID-472) (9.2s)
+  ok 14 [chrome] › e2e\ui.spec.ts:152:3 › mobile › navigation sheet works on a phone-sized screen (4.1s)
+  ok 15 [chrome] › e2e\ui.spec.ts:166:3 › reduced motion › pages render fully with prefers-reduced-motion (3.5s)
+  ok 16 [chrome] › e2e\ui.spec.ts:185:1 › keyboard: the login form can be completed with the keyboard only (1.7s)
+  ok 17 [chrome] › e2e\ui.spec.ts:196:1 › a new person can register with their name, is signed in, and sees only their own data (10.8s)
+  ok 18 [chrome] › e2e\ui.spec.ts:250:1 › Continue with Google / Microsoft: shown, disabled until configured, and the start route fails safely (3.0s)
+
+  18 passed (2.2m)

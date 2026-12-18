@@ -1,0 +1,6 @@
+﻿$ D:\Axis_AI_Assistant\backend\.venv\Scripts\python.exe -m pytest -q --junitxml=D:\Axis_AI_Assistant\evaluation\results\raw\pytest-junit.xml
+........................................................................ [ 86%]
+...........                                                              [100%]
+$ npx vitest run --reporter=json --outputFile=D:\Axis_AI_Assistant\evaluation\results\raw\vitest.json
+JSON report written to D:/Axis_AI_Assistant/evaluation/results/raw/vitest.json
+$ npx playwright test

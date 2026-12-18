@@ -1,0 +1,442 @@
+{
+ "T01": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 995,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_plans_execution.py::test_meeting_requires_approval_and_nothing_executes_before"
+ },
+ "T02": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1122,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_plans_execution.py::test_approve_executes_in_order_with_observable_changes"
+ },
+ "T03": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 750,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_plans_execution.py::test_stale_version_approval_rejected"
+ },
+ "T04": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1981,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_plans_execution.py::test_replayed_approval_rejected_and_no_duplicate, tests/test_plans_execution.py::test_approval_idempotency_key_replays_response"
+ },
+ "T05": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 980,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_plans_execution.py::test_revision_invalidates_previous_approval"
+ },
+ "T06": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1585,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_plans_execution.py::test_contextual_correction_add_attendee_keeps_other_fields, tests/test_plans_execution.py::test_executed_plan_cannot_be_edited"
+ },
+ "T07": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1951,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_plans_execution.py::test_update_existing_meeting_needs_new_approval_no_duplicate, tests/test_plans_execution.py::test_reject_plan"
+ },
+ "T08": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1328,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_plans_execution.py::test_partial_failure_then_retry_without_duplicates"
+ },
+ "T09": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1227,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_plans_execution.py::test_failed_dependency_blocks_dependents_then_recovers"
+ },
+ "T10": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1724,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_plans_execution.py::test_transient_failure_auto_retried_with_bounded_attempts, tests/test_plans_execution.py::test_permanent_failure_stops_after_bounded_attempts"
+ },
+ "T11": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 2136,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: tests/test_plans_execution.py::test_same_step_staged_twice_in_turn_is_deduplicated, tests/test_plans_execution.py::test_finalize_is_idempotent, tests/test_plans_execution.py::test_two_legitimate_similar_requests_are_not_merged"
+ },
+ "T12": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 3875,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_plans_execution.py::test_concurrent_approvals_execute_once, tests/test_plans_execution.py::test_concurrent_overlapping_bookings_prevented_by_database"
+ },
+ "T13": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 934,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_scheduling_memory.py::test_contact_search_detects_ambiguous_ahmed"
+ },
+ "T14": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1302,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_scheduling_memory.py::test_calendar_conflict_rejected_at_staging, tests/test_scheduling_memory.py::test_availability_uses_stored_meetings"
+ },
+ "T15": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1873,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: tests/test_scheduling_memory.py::test_past_meeting_rejected, tests/test_scheduling_memory.py::test_reminder_in_past_rejected, tests/test_scheduling_memory.py::test_invalid_reminder_combination_rejected"
+ },
+ "T16": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1715,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_scheduling_memory.py::test_internal_preferences_enforced_and_default_duration, tests/test_scheduling_memory.py::test_explicit_one_off_override_of_preference"
+ },
+ "T17": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1848,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: tests/test_scheduling_memory.py::test_preference_update_conflict_and_history, tests/test_scheduling_memory.py::test_contradictory_preferences_rejected, tests/test_scheduling_memory.py::test_preference_delete_and_invalid_values"
+ },
+ "T18": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 2828,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_scheduling_memory.py::test_preferences_persist_across_process_restart"
+ },
+ "T19": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1527,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_rag_cards.py::test_active_policy_retrieved_with_citation, tests/test_rag_cards.py::test_index_missing_reported_before_embedding"
+ },
+ "T20": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1976,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: tests/test_rag_cards.py::test_superseded_policy_only_when_requested, tests/test_scheduling_memory.py::test_external_policy_enforced_from_active_version_only, tests/test_scheduling_memory.py::test_policy_cannot_be_overridden_by_preference_flag"
+ },
+ "T21": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1175,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: tests/test_rag_cards.py::test_embedding_spaces_never_mixed, tests/test_rag_cards.py::test_wrong_dimension_embeddings_rejected_on_store, src/lib/ai/providers/mock.test.ts"
+ },
+ "T22": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1630,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_rag_cards.py::test_private_document_never_returned_to_other_user, tests/test_rag_cards.py::test_user_cannot_write_embeddings_into_other_users_chunks"
+ },
+ "T23": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1826,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: tests/test_rag_cards.py::test_untrusted_instruction_flagged_and_cannot_create_meeting, tests/test_rag_cards.py::test_upload_ignores_declared_owner, tests/test_rag_cards.py::test_upload_validation"
+ },
+ "T24": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1487,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: tests/test_rag_cards.py::test_card_extraction_validation_and_missing_phone, tests/test_rag_cards.py::test_card_invalid_email_and_placeholder_phone, tests/test_rag_cards.py::test_card_rejects_bad_mime_and_size"
+ },
+ "T25": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1779,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_rag_cards.py::test_card_user_correction_and_save_then_duplicate_detected, tests/test_rag_cards.py::test_card_extraction_isolated"
+ },
+ "T26": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 10057,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "7/7 automated tests ran: tests/test_auth_security.py::test_login_success_and_me, tests/test_auth_security.py::test_missing_token_rejected, tests/test_auth_security.py::test_forged_token_signed_with_other_secret_rejected, tests/test_auth_security.py::test_alg_none_token_rejected, tests/test_auth_security.py::test_token_with_swapped_subject_but_valid_signature_rejected, tests/test_auth_security.py::test_expired_token_rejected, tests/test_auth_security.py::test_logout_revokes_session"
+ },
+ "T27": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 7211,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "9/9 automated tests ran: tests/test_auth_security.py::test_contacts_are_isolated, tests/test_auth_security.py::test_cross_user_access_is_audited, tests/test_auth_security.py::test_meetings_isolated, tests/test_auth_security.py::test_conversations_isolated, tests/test_auth_security.py::test_preferences_isolated, tests/test_auth_security.py::test_documents_isolated, tests/test_auth_security.py::test_cannot_reference_other_users_contact_in_action, tests/test_auth_security.py::test_cannot_stage_into_other_users_conversation, tests/test_plans_execution.py::test_other_user_cannot_approve"
+ },
+ "T28": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 590,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: tests/test_auth_security.py::test_model_cannot_inject_user_id_into_tools"
+ },
+ "T29": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 7843,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "9/9 automated tests ran: tests/test_auth_security.py::test_passwords_are_argon2id_hashed, tests/test_auth_security.py::test_login_rate_limited, tests/test_auth_security.py::test_wrong_password_and_unknown_user_are_indistinguishable, tests/test_auth_security.py::test_internal_endpoints_require_service_token, tests/test_auth_security.py::test_only_admin_can_switch_provider, tests/test_auth_security.py::test_provider_error_messages_are_redacted, tests/test_auth_security.py::test_error_responses_have_structured_shape, tests/test_auth_security.py::test_dev_failure_injection_scoped_to_caller, tests/test_auth_security.py::test_dev_router_absent_in_production"
+ },
+ "T30": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1643,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: tests/test_plans_execution.py::test_non_protected_actions_execute_without_approval, tests/test_scheduling_memory.py::test_draft_is_never_sent"
+ },
+ "T31": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 1766,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: tests/test_consistency.py::test_database_session_commits_before_the_response_is_sent, tests/test_consistency.py::test_message_id_cannot_overwrite_a_message_in_another_conversation, tests/test_consistency.py::test_step_preview_shows_resolved_attendees_and_times"
+ },
+ "T32": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 100,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "4/4 automated tests ran: src/lib/ai/providers/manager.test.ts, src/lib/ai/providers/fallback.test.ts, src/lib/ai/providers/errors.test.ts, src/lib/ai/prompts/system.test.ts"
+ },
+ "T33": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 13436,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "3/3 automated tests ran: unauthenticated visitors are sent to the login page, wrong password is rejected without revealing which field was wrong, each user sees only their own contacts"
+ },
+ "T34": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 12940,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "2/2 automated tests ran: a meeting plan runs only after the user approves it in the UI, an edited plan needs re-approval and old approvals are rejected"
+ },
+ "T35": {
+  "actual_outcome": "All mapped tests passed",
+  "status_pass_fail_not_run": "PASS",
+  "latency_ms": 6961,
+  "llm_calls": 0,
+  "estimated_cost_usd": 0,
+  "evidence_or_notes": "1/1 automated tests ran: a preference can be saved, superseded and deleted from the Memory page"
+ },
+ "T36": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T37": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T38": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T39": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T40": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T41": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T42": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T43": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T44": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T45": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T46": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T47": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T48": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T49": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T50": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T51": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T52": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T53": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T54": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "Live Gemini case not run: Gemini free-tier daily quota (20 requests/day/model) exhausted on 2026-12-17; resets 2026-12-18 08:00 UTC. Resume with run_eval.py --resume."
+ },
+ "T55": {
+  "actual_outcome": "",
+  "status_pass_fail_not_run": "NOT RUN",
+  "latency_ms": "",
+  "llm_calls": "",
+  "estimated_cost_usd": "",
+  "evidence_or_notes": "OpenAI requests are chargeable; not run (budget: $0). Integration is implemented and unit-tested with mocks; key is configured; connection not tested."
+ }
+}

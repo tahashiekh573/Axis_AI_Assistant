@@ -1,0 +1,69 @@
+ Image axis-ai-assistant-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 551B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from backend.Dockerfile
+#2 transferring dockerfile: 962B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 321B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/python:3.11-slim@sha256:cce12316475d7d56d605f76e1d811d0dc4e7227f2d4afd29951521264f504ff8
+#6 resolve docker.io/library/python:3.11-slim@sha256:cce12316475d7d56d605f76e1d811d0dc4e7227f2d4afd29951521264f504ff8 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 357.69kB 0.2s done
+#5 DONE 0.3s
+
+#7 [2/7] WORKDIR /app/backend
+#7 CACHED
+
+#8 [3/7] COPY backend/pyproject.toml backend/requirements.lock.txt ./
+#8 CACHED
+
+#9 [4/7] RUN mkdir app && touch app/__init__.py  && pip install -c requirements.lock.txt .  && rm -rf app
+#9 CACHED
+
+#10 [5/7] COPY backend/ ./
+#10 DONE 0.2s
+
+#11 [6/7] COPY AI_Engineering_Assessment/ /app/AI_Engineering_Assessment/
+#11 DONE 0.1s
+
+#12 [7/7] RUN useradd --create-home --uid 10001 app && chown -R app /app
+#12 DONE 1.1s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.5s done
+#13 exporting manifest sha256:6ed1c3d8a861e081d175ffead47ac0f12db261b6bbc8bd2a2f558a204b2bd318 0.0s done
+#13 exporting config sha256:3748b684e7aec6a1ee04edb22805556a3a1aff5db93652377d5a5842548e64b9 0.0s done
+#13 exporting attestation manifest sha256:841063228ae3500c1d8a121a01919df7974b930ded6cad7b643f710bb6555abe
+#13 exporting attestation manifest sha256:841063228ae3500c1d8a121a01919df7974b930ded6cad7b643f710bb6555abe 0.0s done
+#13 exporting manifest list sha256:e8a51d3e3cfc7a4441770bf20331e43ba7e070e2196840252933c8e3c3de2422 0.1s done
+#13 naming to docker.io/library/axis-ai-assistant-backend:latest
+#13 naming to docker.io/library/axis-ai-assistant-backend:latest 0.0s done
+#13 unpacking to docker.io/library/axis-ai-assistant-backend:latest
+#13 unpacking to docker.io/library/axis-ai-assistant-backend:latest 0.2s done
+#13 DONE 1.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image axis-ai-assistant-backend Built 
+ Container axis-ai-assistant-db-1 Running 
+ Container axis-ai-assistant-backend-1 Recreate 
+ Container axis-ai-assistant-backend-1 Recreated 
+ Container axis-ai-assistant-db-1 Waiting 
+ Container axis-ai-assistant-db-1 Healthy 
+ Container axis-ai-assistant-backend-1 Starting 
+ Container axis-ai-assistant-backend-1 Started 
