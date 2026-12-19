@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AuthLayout, Field, FormError, OAuthButtons, PasswordField, useOAuthError } from "@/components/app/auth-layout";
+import { AuthLayout, Field, FormError, PasswordField, useOAuthError } from "@/components/app/auth-layout";
 import { api, ApiError } from "@/lib/client/api";
 
 export default function LoginPage() {
@@ -37,9 +37,8 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout title="Sign in" subtitle="Sign in with your account, or one of the synthetic demo accounts.">
-      <OAuthButtons />
-      <form onSubmit={submit} noValidate className="mt-4 space-y-5">
+    <AuthLayout title="Sign in" subtitle="Sign in with your username, or one of the synthetic demo accounts.">
+      <form onSubmit={submit} noValidate className="mt-8 space-y-5">
         <Field id="username" label="Username" value={username} onChange={setUsername} error={userError} autoComplete="username" autoFocus />
         <PasswordField id="password" label="Password" value={password} onChange={setPassword} error={passError} autoComplete="current-password" />
         <FormError error={error ?? oauthError} />

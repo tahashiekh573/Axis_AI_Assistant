@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AuthLayout, Field, FormError, OAuthButtons, PasswordField, useOAuthError } from "@/components/app/auth-layout";
+import { AuthLayout, Field, FormError, PasswordField, useOAuthError } from "@/components/app/auth-layout";
 import { api, ApiError } from "@/lib/client/api";
 import { validateRegistration } from "@/lib/client/registration";
 
@@ -43,8 +43,7 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout title="Create your account" subtitle="Register with your name, then you are signed in straight away.">
-      <OAuthButtons />
-      <form onSubmit={submit} noValidate className="mt-4 space-y-4">
+      <form onSubmit={submit} noValidate className="mt-8 space-y-4">
         <Field id="name" label="Full name" value={name} onChange={setName} error={show("name")} autoComplete="name" autoFocus />
         <Field id="username" label="Username" value={username} onChange={(v) => setUsername(v.toLowerCase())} error={show("username")}
           hint="Lowercase, e.g. sara.khan" autoComplete="username" />

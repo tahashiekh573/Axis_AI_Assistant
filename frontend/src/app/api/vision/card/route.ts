@@ -58,7 +58,7 @@ export async function POST(req: Request) {
             role: "user",
             content: [
               { type: "text", text: CARD_PROMPT },
-              { type: "image", image: bytes, mediaType: actual },
+              { type: "file", data: bytes, mediaType: actual },
             ],
           },
         ],

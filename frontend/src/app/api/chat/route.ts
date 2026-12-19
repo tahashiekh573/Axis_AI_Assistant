@@ -82,7 +82,7 @@ export async function POST(req: Request) {
     purpose: "chat",
     userId: me.user.id,
     onFallback: (i) => {
-      fallbackNote = `Primary provider failed (${i.code}); this answer used the configured fallback provider.`;
+      fallbackNote = `${i.from} was unavailable (${i.code}); this answer used ${i.to}.`;
     },
   });
 

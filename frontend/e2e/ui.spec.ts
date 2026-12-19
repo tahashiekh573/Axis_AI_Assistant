@@ -247,14 +247,11 @@ test("a new person can register with their name, is signed in, and sees only the
   await expect(page.getByRole("alert").filter({ hasText: "already taken" })).toBeVisible();
 });
 
-test("Continue with Google / Microsoft: shown, disabled until configured, and the start route fails safely", async ({ page, request }) => {
+test("Sign-in screens show no Google / Microsoft buttons, and the OAuth routes fail safely", async ({ page, request }) => {
   const enabled = (await (await request.get("/api/auth/oauth/providers")).json()) as Record<string, boolean>;
   for (const page_ of ["/login", "/register"]) {
     await page.goto(page_);
-    for (const [id, label] of [["google", "Continue with Google"], ["microsoft", "Continue with Microsoft"]] as const) {
-      if (enabled[id]) await expect(page.getByRole("link", { name: label })).toHaveAttribute("href", `/api/auth/oauth/${id}/start`);
-      else await expect(page.getByRole("button", { name: label })).toBeDisabled();
-    }
+    await expect(page.getByText(/Continue with (Google|Microsoft)/)).toHaveCount(0);
   }
   await page.screenshot({ path: path.join(SHOTS, "23-register-oauth.png") });
   if (!enabled.google) {

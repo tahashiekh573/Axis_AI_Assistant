@@ -1,0 +1,202 @@
+[
+ {
+  "case": "T51",
+  "turns": [
+   {
+    "text": "It looks like there is already a meeting scheduled with Usman Tariq on Friday, April 19th, from 10:00 to 10:30. \n\nBecause of this, I couldn't schedule the new one. Would you like to pick one of these available slots instead?\n*   09:00 - 09:30\n*   09:30 - 10:00\n*   10:30 - 11:00\n*   11:00 - 11:30\n\nI have successfully queued the task to \"Book a room for meeting with Usman Tariq.\"",
+    "calls": [
+     {
+      "name": "search_contacts",
+      "args": {
+       "query": "Usman Tariq"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "query": "Usman Tariq",
+       "matches": [
+        {
+         "id": "c03",
+         "name": "Usman Tariq",
+         "email": "usman.tariq@example.com",
+         "phone": null,
+         "company": null,
+         "title": null,
+         "website": null,
+         "type": "internal",
+         "source": "seed"
+        }
+       ],
+       "ambiguous": false,
+       "exact_match": true
+      }
+     },
+     {
+      "name": "create_meeting",
+      "args": {
+       "title": "Meeting with Usman Tariq",
+       "start": "2030-04-19T10:00:00+05:00",
+       "duration_minutes": 30,
+       "attendee_contact_ids": [
+        "c03"
+       ]
+      },
+      "ok": false,
+      "output": {
+       "ok": false,
+       "error": {
+        "code": "CALENDAR_CONFLICT",
+        "message": "This time overlaps an existing meeting: Meeting with Usman Tariq (2030-04-19T10:00:00+05:00 - 2030-04-19T10:30:00+05:00)",
+        "details": {
+         "violations": [
+          {
+           "code": "CALENDAR_CONFLICT",
+           "severity": "blocking",
+           "message": "This time overlaps an existing meeting: Meeting with Usman Tariq (2030-04-19T10:00:00+05:00 - 2030-04-19T10:30:00+05:00)",
+           "conflicts": [
+            {
+             "meeting_id": "m_3c0fb689e25c",
+             "title": "Meeting with Usman Tariq",
+             "start": "2030-04-19T10:00:00+05:00",
+             "end": "2030-04-19T10:30:00+05:00"
+            }
+           ]
+          }
+         ],
+         "suggested_free_slots": [
+          {
+           "start": "2030-04-19T09:00:00+05:00",
+           "end": "2030-04-19T09:30:00+05:00"
+          },
+          {
+           "start": "2030-04-19T09:30:00+05:00",
+           "end": "2030-04-19T10:00:00+05:00"
+          },
+          {
+           "start": "2030-04-19T10:30:00+05:00",
+           "end": "2030-04-19T11:00:00+05:00"
+          },
+          {
+           "start": "2030-04-19T11:00:00+05:00",
+           "end": "2030-04-19T11:30:00+05:00"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "name": "create_task",
+      "args": {
+       "title": "Book a room for meeting with Usman Tariq"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "d2b4ef8f-92be-4f9e-b4e6-c6eb4d05d7ed",
+       "step_ref": "s1",
+       "tool": "create_task",
+       "status": "PROPOSED",
+       "requires_approval": false,
+       "depends_on": [],
+       "resolved": {},
+       "message": "Staged. It will run when this turn ends (no approval needed). NOT executed yet."
+      }
+     }
+    ],
+    "order": [
+     "call_3701060215031035398",
+     "call_74937626296848376",
+     "call_74937626296845677"
+    ],
+    "plans": [
+     {
+      "id": "d2b4ef8f-92be-4f9e-b4e6-c6eb4d05d7ed",
+      "conversation_id": "aaf61479-42e8-4384-8369-83ec6a68e31a",
+      "turn_id": "ae6d3979-1c1f-4b54-9179-b3315b0be7c9",
+      "title": "Create task",
+      "status": "SUCCEEDED",
+      "version": 1,
+      "payload_hash": "9e062af9e5f1a235d32874a0fb82918497e7ee80ee5c5b500e117ce7825d2e8c",
+      "requires_approval": false,
+      "created_at": "2026-12-18T18:51:22.252728+00:00",
+      "updated_at": "2026-12-18T18:51:24.026873+00:00",
+      "steps": [
+       {
+        "ref": "s1",
+        "tool": "create_task",
+        "args": {
+         "title": "Book a room for meeting with Usman Tariq"
+        },
+        "depends_on": [],
+        "requires_approval": false,
+        "status": "SUCCEEDED",
+        "result": {
+         "task_id": "t_75c399bf5a10",
+         "title": "Book a room for meeting with Usman Tariq",
+         "due_at": null,
+         "status": "open"
+        },
+        "preview": {},
+        "error": null,
+        "attempts": 1
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "provider": "gemini",
+     "model": "gemini-3.1-flash-lite",
+     "inputTokens": 10850,
+     "outputTokens": 694,
+     "modelCalls": 3,
+     "finishReason": "stop",
+     "fallbackNote": null
+    },
+    "notices": [],
+    "latency_ms": 5136
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 13,
+    "tasks": 6,
+    "reminders": 2,
+    "contacts": 5,
+    "drafts": 3
+   },
+   "plan_status_at_turn_end": "SUCCEEDED",
+   "approve_status": "HTTP 409 {'error': {'code': 'INVALID_PLAN_STATE', 'message': 'This plan is SUCCEEDED; only a plan awaiting approval can be approved.', 'retryable': False, 'details': {}}}",
+   "counts_after": {
+    "meetings": 13,
+    "tasks": 7,
+    "reminders": 2,
+    "contacts": 5,
+    "drafts": 3
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "plan PENDING_APPROVAL",
+    false,
+    "SUCCEEDED"
+   ],
+   [
+    "after approve SUCCEEDED",
+    false,
+    "HTTP 409 {'error': {'code': 'INVALID_PLAN_STATE', 'message': 'This plan is SUCCEEDED; only a plan awaiting approval can be approved.', 'retryable': False, 'details': {}}}"
+   ],
+   [
+    "+1 meetings",
+    false,
+    "got +0"
+   ],
+   [
+    "+1 tasks",
+    true,
+    "got +1"
+   ]
+  ]
+ }
+]

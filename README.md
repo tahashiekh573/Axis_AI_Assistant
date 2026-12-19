@@ -16,8 +16,8 @@ Core idea: **the model proposes actions and the application executes them.**
 | API docs (Swagger) | http://localhost:8000/docs |
 | Database | PostgreSQL 17 + pgvector on `127.0.0.1:5432` |
 | Logins | **`user-a` / `amina123`** (Amina, admin) · **`user-b` / `bilal123`** (Bilal). Set in `.env` (`DEMO_USER_A_PASSWORD` / `DEMO_USER_B_PASSWORD`) |
-| New users | **Create an account** at http://localhost:3000/register (name, username, password), or **Continue with Google / Microsoft** once configured ([§6.1](#61-sign-in-with-google--microsoft-optional)) |
-| Default AI | Google Gemini (`gemini-3.8-flash`), free tier |
+| New users | **Create an account** at http://localhost:3000/register (name, username, password) |
+| Default AI | Google Gemini `gemini-3.1-flash-lite`, free tier, with an automatic same-key model chain (`GEMINI_FALLBACK_MODELS`) when a model is rate limited, out of quota or hangs |
 | Cost to run | $0 (Gemini free tier, local Docker). Paid fallback is **disabled** |
 | Tests | pytest 87 · Vitest 45 · Playwright 18 · evaluation 55 cases · security probes 21 · DB integrity checks |
 
@@ -66,7 +66,7 @@ Git Bash, macOS or Linux: `./agent.sh`. All the launcher commands are in [§7](#
 | F7 | Failure handling | Per-step execution in savepoints. Statuses PARTIALLY_FAILED and BLOCKED for dependent steps. Retry re-runs only the failed steps. Idempotency keys prevent duplicates. A dev page injects failures for testing. |
 | F8 | Security & isolation | Every account's data is fully isolated. Argon2id passwords, revocable sessions in an HTTP-only cookie, a CSRF Origin check, an allow-listed proxy, an audit log and key redaction. |
 | Accounts | Sign up & sign in | Two seeded demo users, **self-service registration** (name + username + password), and **Continue with Google / Microsoft** (OpenID Connect, identity only). Each new account is an ordinary member with its own empty data and its own copy of the company policy documents. |
-| UI | Enterprise interface | Dashboard, 11 pages, light and dark themes, responsive layout, reduced motion, an execution timeline (real tool calls only), interactive plan cards, search, filters, sorting and confirmation dialogs. |
+| UI | Enterprise interface | Floating **Axis Helper** robot (bottom-right) that answers questions about the app (works offline from a built-in guide when the AI quota is gone), dashboard, 11 pages, light and dark themes, responsive layout, reduced motion, an execution timeline (real tool calls only), interactive plan cards, search, filters, sorting and confirmation dialogs. |
 
 ### The 14 AI tools
 
@@ -92,8 +92,8 @@ No tool accepts a `user_id`. Identity always comes from the verified session.
 
 | Page | Purpose |
 |---|---|
-| Login | Sign in with username/password or **Continue with Google / Microsoft**; link to *Create an account* |
-| Register | **Create an account**: full name, username, password, confirm password (validated in the browser and again on the server); or continue with Google / Microsoft. Signs you in straight away |
+| Login | Sign in with username/password; link to *Create an account* |
+| Register | **Create an account**: full name, username, password, confirm password (validated in the browser and again on the server). Signs you in straight away |
 | Dashboard | Real counts, upcoming meetings, plans that need attention, recent conversations, AI configuration |
 | AI Assistant | Chat with conversation sidebar, streaming, Markdown, copy, example requests, execution timeline, plan cards, business-card upload, retry |
 | Conversations | History with search and delete (with confirmation) |
@@ -487,11 +487,10 @@ Full runbook: [docs/free-tier-runbook.md](docs/free-tier-runbook.md).
 | Containers not running / connection refused | `.\agent start` (it starts Docker Desktop if needed), then `.\agent status` |
 | A service is not healthy | `.\agent logs backend` (or `frontend` / `db`) to see why |
 | "additional privileges requested" on build (Windows) | `COMPOSE_BAKE=false docker compose build` |
-| Assistant says the quota is exhausted (429) | Free-tier daily limit reached. Wait until 08:00 UTC, or use `AI_PROVIDER=mock` |
+| Assistant says the quota is exhausted (429) | The model chain already switches to the next Gemini model automatically; this appears only when **every** model in `GEMINI_CHAT_MODEL` + `GEMINI_FALLBACK_MODELS` is exhausted. Wait until 08:00 UTC, enable billing on the key, or use `AI_PROVIDER=mock` |
 | Knowledge search returns nothing / `INDEX_MISSING` | Run `cd frontend && npm run kb:index` |
 | Seeding fails: "DEMO_USER_A_PASSWORD … must be set" | Set both demo passwords in `.env` |
 | Every Vitest file fails with "reading 'config'" or "failed to find the current suite" | Run `npm test` from PowerShell or cmd. If it still fails, move away `frontend/node_modules/.vite` and `.vitest-cache` (both are regenerated) |
-| "Continue with Google/Microsoft" is greyed out | Set the client id and secret in `.env` (§6.1), then run `.\agent restart` |
 | Google/Microsoft says `redirect_uri_mismatch` | The registered redirect URI must be exactly `<FRONTEND_ORIGIN>/api/auth/oauth/<provider>/callback` |
 | "This username is already taken" | Choose another username; each username is unique |
 | Login works in the browser, but scripts get 401 | In production the cookie is `Secure`. Send it as a `Cookie` header explicitly (see `run_eval.py`) |

@@ -23,6 +23,12 @@ function bool(name: string, fallback = false): boolean {
   return v === "true" || v === "1" || v === "yes";
 }
 
+function list(name: string, fallback: string[]): string[] {
+  const v = str(name);
+  if (!v) return fallback;
+  return v.split(",").map((x) => x.trim()).filter(Boolean);
+}
+
 export function serverEnv() {
   return {
     backendUrl: str("BACKEND_URL", "http://localhost:8000").replace(/\/$/, ""),
@@ -42,12 +48,22 @@ export function serverEnv() {
     },
     gemini: {
       apiKey: str("GOOGLE_GENERATIVE_AI_API_KEY"),
-      chatModel: str("GEMINI_CHAT_MODEL", "gemini-3.8-flash"),
-      visionModel: str("GEMINI_VISION_MODEL", "gemini-3.8-flash"),
+      chatModel: str("GEMINI_CHAT_MODEL", "gemini-3.1-flash-lite"),
+      visionModel: str("GEMINI_VISION_MODEL", "gemini-3.1-flash-lite"),
       embeddingModel: str("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001"),
       embeddingDimensions: int("GEMINI_EMBEDDING_DIMENSIONS", 768),
+      /** Same key, other models: each has its own free-tier quota, tried in order when one is limited or hangs. */
+      fallbackModels: list("GEMINI_FALLBACK_MODELS", [
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3-flash-preview",
+        "gemini-3.5-flash-lite",
+      ]),
     },
-    chatTimeoutMs: int("AI_CHAT_TIMEOUT_MS", 60_000),
+    chatTimeoutMs: int("AI_CHAT_TIMEOUT_MS", 90_000),
+    chatFirstChunkTimeoutMs: int("AI_CHAT_FIRST_CHUNK_TIMEOUT_MS", 45_000),
+    /** How long one model in the chain may take to start answering before the next model is tried. */
+    modelAttemptTimeoutMs: int("AI_MODEL_ATTEMPT_TIMEOUT_MS", 12_000),
     maxAgentSteps: int("AI_MAX_AGENT_STEPS", 10),
   };
 }

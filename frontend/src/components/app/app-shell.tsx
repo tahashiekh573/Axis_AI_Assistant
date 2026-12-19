@@ -14,6 +14,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { api, fmtDateTime } from "@/lib/client/api";
 import type { Me } from "@/lib/client/types";
+import { HelpBot } from "@/components/app/help-bot";
 
 const MeContext = createContext<Me | null>(null);
 export function useMe(): Me {
@@ -223,6 +224,7 @@ export function AppShell({ me, children }: { me: Me; children: ReactNode }) {
           <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
         </div>
       </div>
+      <HelpBot firstName={me.user.display_name.split(/\s+/)[0] || me.user.display_name} />
     </MeContext.Provider>
   );
 }

@@ -103,8 +103,10 @@ export function runAgentTurn(input: {
     messages: toModelMessages(input.state.recent_messages),
     tools,
     stopWhen: isStepCount(env.maxAgentSteps), // bounded tool loop
-    maxRetries: 2, // bounded retries with SDK backoff on retryable provider errors
-    timeout: env.chatTimeoutMs,
+    maxRetries: 1, // the model chain already fails over between models; one SDK retry on top
+    // totalMs bounds the whole multi-step turn; firstChunkMs fails fast (per step) when the
+    // provider accepts the request but never starts streaming, instead of hanging until totalMs.
+    timeout: { totalMs: env.chatTimeoutMs, firstChunkMs: env.chatFirstChunkTimeoutMs },
     // No temperature override: Gemini 3.x recommends its default, and GPT-6 reasoning models ignore it.
     providerOptions: providerOptions(input.provider),
     abortSignal: input.abortSignal,

@@ -1,0 +1,207 @@
+[
+ {
+  "case": "T51",
+  "turns": [
+   {
+    "text": "I've set that up for you:\n\n*   **Meeting:** I have proposed a 30-minute meeting with Usman Tariq on Friday, April 19, 2030, at 10:00 AM. Please approve this in the UI to confirm.\n*   **Task:** I have queued a task to \"Book a room for meeting with Usman Tariq.\"",
+    "calls": [
+     {
+      "name": "search_contacts",
+      "args": {
+       "query": "Usman Tariq"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "query": "Usman Tariq",
+       "matches": [
+        {
+         "id": "c03",
+         "name": "Usman Tariq",
+         "email": "usman.tariq@example.com",
+         "phone": null,
+         "company": null,
+         "title": null,
+         "website": null,
+         "type": "internal",
+         "source": "seed"
+        }
+       ],
+       "ambiguous": false,
+       "exact_match": true
+      }
+     },
+     {
+      "name": "create_meeting",
+      "args": {
+       "title": "Meeting with Usman Tariq",
+       "start": "2030-04-19T10:00:00+05:00",
+       "duration_minutes": 30,
+       "attendee_contact_ids": [
+        "c03"
+       ]
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "632b9514-e824-4951-aafd-b8d86e8200ac",
+       "step_ref": "s1",
+       "tool": "create_meeting",
+       "status": "PROPOSED",
+       "requires_approval": true,
+       "depends_on": [],
+       "resolved": {
+        "start": "2030-04-19T10:00:00+05:00",
+        "end": "2030-04-19T10:30:00+05:00",
+        "duration_minutes": 30,
+        "duration_source": "requested",
+        "meeting_type": "internal",
+        "attendees": [
+         "Usman Tariq"
+        ],
+        "constraints_applied": []
+       },
+       "message": "Staged for the user's approval. NOT executed yet."
+      }
+     },
+     {
+      "name": "create_task",
+      "args": {
+       "title": "Book a room for meeting with Usman Tariq"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "632b9514-e824-4951-aafd-b8d86e8200ac",
+       "step_ref": "s2",
+       "tool": "create_task",
+       "status": "PROPOSED",
+       "requires_approval": false,
+       "depends_on": [],
+       "resolved": {},
+       "message": "Staged. It will run when this turn ends (no approval needed). NOT executed yet."
+      }
+     }
+    ],
+    "order": [
+     "call_7241144547102462507",
+     "call_8506034476007643555",
+     "call_8506034476007643382"
+    ],
+    "plans": [
+     {
+      "id": "632b9514-e824-4951-aafd-b8d86e8200ac",
+      "conversation_id": "38783b63-0812-462a-a676-08af8fcec250",
+      "turn_id": "0bf4af6f-d792-40ed-8422-69d76ad0c7f3",
+      "title": "Schedule meeting, create task",
+      "status": "PENDING_APPROVAL",
+      "version": 1,
+      "payload_hash": "cd2446a362586ea55bcb57881d564a0b9fda06c385d6c1d8a58a8c4025bf2327",
+      "requires_approval": true,
+      "created_at": "2026-12-18T18:51:57.541363+00:00",
+      "updated_at": "2026-12-18T18:51:58.790497+00:00",
+      "steps": [
+       {
+        "ref": "s1",
+        "tool": "create_meeting",
+        "args": {
+         "start": "2030-04-19T10:00:00+05:00",
+         "title": "Meeting with Usman Tariq",
+         "duration_minutes": 30,
+         "attendee_step_refs": [],
+         "override_preference": false,
+         "attendee_contact_ids": [
+          "c03"
+         ]
+        },
+        "depends_on": [],
+        "requires_approval": true,
+        "status": "PENDING_APPROVAL",
+        "result": null,
+        "preview": {
+         "end": "2030-04-19T10:30:00+05:00",
+         "start": "2030-04-19T10:00:00+05:00",
+         "attendees": [
+          "Usman Tariq"
+         ],
+         "meeting_type": "internal",
+         "duration_source": "requested",
+         "duration_minutes": 30,
+         "constraints_applied": []
+        },
+        "error": null,
+        "attempts": 0
+       },
+       {
+        "ref": "s2",
+        "tool": "create_task",
+        "args": {
+         "title": "Book a room for meeting with Usman Tariq"
+        },
+        "depends_on": [],
+        "requires_approval": false,
+        "status": "PENDING_APPROVAL",
+        "result": null,
+        "preview": {},
+        "error": null,
+        "attempts": 0
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "provider": "gemini",
+     "model": "gemini-3.1-flash-lite",
+     "inputTokens": 10578,
+     "outputTokens": 515,
+     "modelCalls": 3,
+     "finishReason": "stop",
+     "fallbackNote": null
+    },
+    "notices": [],
+    "latency_ms": 4406
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 13,
+    "tasks": 7,
+    "reminders": 2,
+    "contacts": 5,
+    "drafts": 3
+   },
+   "plan_status_at_turn_end": "PENDING_APPROVAL",
+   "approve_status": "SUCCEEDED",
+   "counts_after": {
+    "meetings": 14,
+    "tasks": 8,
+    "reminders": 2,
+    "contacts": 5,
+    "drafts": 3
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "plan PENDING_APPROVAL",
+    true,
+    "PENDING_APPROVAL"
+   ],
+   [
+    "after approve SUCCEEDED",
+    true,
+    "SUCCEEDED"
+   ],
+   [
+    "+1 meetings",
+    true,
+    "got +1"
+   ],
+   [
+    "+1 tasks",
+    true,
+    "got +1"
+   ]
+  ]
+ }
+]

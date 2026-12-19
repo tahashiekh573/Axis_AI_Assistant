@@ -249,8 +249,10 @@ def evaluate(case: dict, turns: list[dict], ctx: dict, c: Client) -> list[tuple[
             add("asks a question, stages nothing", "?" in final["text"] and not any(
                 x["name"] in WRITES and x["ok"] for x in final["calls"]))
         elif t == "plan_status":
+            # Checks run after any approve/retry steps, so use the status captured at turn end when there is one.
             p = plan_now()
-            add(f"plan {ch['status']}", p is not None and p["status"] == ch["status"], p["status"] if p else "no plan")
+            status = ctx.get("plan_status_at_turn_end") or (p["status"] if p else None)
+            add(f"plan {ch['status']}", status == ch["status"], status or "no plan")
         elif t == "step_preview":
             p = plan_now()
             step = next((s for s in (p or {}).get("steps", []) if s["tool"] == ch["tool"]), None)
@@ -342,6 +344,9 @@ def run_live_case(case: dict, c: Client) -> tuple[dict, dict]:
         turns.append(turn)
         time.sleep(float(os.environ.get("EVAL_PAUSE_S", "3")))
     last_plan = next((p for t in reversed(turns) for p in reversed(t["plans"])), None)
+    if last_plan and case["after"]:
+        # The status the user saw at the end of the turn, before the harness approves or retries.
+        ctx["plan_status_at_turn_end"] = c.api("GET", f"action-plans/{last_plan['id']}")[1]["status"]
     for step in case["after"]:
         if not last_plan:
             ctx[f"{step}_status"] = "no plan"

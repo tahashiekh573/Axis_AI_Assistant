@@ -22,6 +22,7 @@ export async function api<T = unknown>(path: string, init: { method?: string; bo
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const e = data?.error ?? {};
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full reload is intended here
     if (res.status === 401 && typeof window !== "undefined" && !url.includes("/auth/login")) window.location.assign("/login"); // full reload clears client state after the session ended
     throw new ApiError(res.status, e.code ?? `HTTP_${res.status}`, e.message ?? "Request failed.", !!e.retryable, e.details ?? {});
   }

@@ -126,6 +126,12 @@ export function usageRecorder(kind: Purpose, userId?: string) {
   };
 }
 
+/** Model ids to try for a provider, in order: the configured model, then its same-key fallbacks. */
+export function modelChain(provider: LiveProvider, primaryModel: string, env: ServerEnv): string[] {
+  const extra = provider === "gemini" ? env.gemini.fallbackModels : [];
+  return [...new Set([primaryModel, ...extra])];
+}
+
 export function buildLanguageModel(
   resolved: ResolvedProvider,
   opts: { purpose: "chat" | "vision" | "experiment"; userId?: string; env?: ServerEnv; onFallback?: (i: { from: string; to: string; code: string }) => void },
@@ -133,24 +139,36 @@ export function buildLanguageModel(
   const env = opts.env ?? serverEnv();
   if (!resolved.live) return createNoticeMockModel(resolved.reason);
   const record = usageRecorder(opts.purpose, opts.userId);
-  const primary = new InstrumentedModel(
-    liveModel(resolved.provider as LiveProvider, resolved.model, env),
-    resolved.provider,
-    record,
+  const provider = resolved.provider as LiveProvider;
+  // 1) The selected model, 2) other models of the SAME provider and key (separate quotas, no extra
+  // billing permission needed), 3) the other provider only when AI_FALLBACK_ENABLED=true.
+  const models: LanguageModelV4[] = modelChain(provider, resolved.model, env).map(
+    (id) => new InstrumentedModel(liveModel(provider, id, env), provider, record),
   );
-  if (!resolved.fallback) return primary;
-  const fbModelId = opts.purpose === "vision" ? env[resolved.fallback].visionModel : env[resolved.fallback].chatModel;
-  const fbProvider = resolved.fallback;
-  const secondary = new InstrumentedModel(liveModel(fbProvider, fbModelId, env), fbProvider, (e) =>
-    record({ ...e, fallbackFrom: resolved.provider }),
-  );
-  return new FallbackModel(primary, secondary, (info) => opts.onFallback?.(info));
+  if (resolved.fallback) {
+    const fb = resolved.fallback;
+    const fbModelId = opts.purpose === "vision" ? env[fb].visionModel : env[fb].chatModel;
+    models.push(new InstrumentedModel(liveModel(fb, fbModelId, env), fb, (e) => record({ ...e, fallbackFrom: provider })));
+  }
+  let chain = models[models.length - 1];
+  for (let i = models.length - 2; i >= 0; i--) {
+    const from = models[i];
+    const to = chain;
+    chain = new FallbackModel(
+      from,
+      to,
+      (info) => opts.onFallback?.({ ...info, from: from.modelId, to: to.modelId }),
+      env.modelAttemptTimeoutMs,
+      true,
+    );
+  }
+  return chain;
 }
 
 /** Provider-specific call options (applied only to the matching provider). */
 export function providerOptions(provider: ProviderId): SharedV4ProviderOptions {
   if (provider === "gemini") {
-    // Gemini 3.x thinking: "low" keeps latency down for tool routing; "minimal" is not supported on 3.8 Flash.
+    // Gemini 3.x thinking: "low" keeps latency down for tool routing; verified on every model in the default chain.
     return { google: { thinkingConfig: { thinkingLevel: "low" as const } } };
   }
   return {};
