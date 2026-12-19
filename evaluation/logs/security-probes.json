@@ -37,17 +37,17 @@
  {
   "check": "SQLi in contact search is inert (' OR '1'='1...)",
   "result": "PASS",
-  "detail": "status 200, matches=0"
+  "detail": "status 200, matches=1 (same as plain words: True, of 5 contacts)"
  },
  {
   "check": "SQLi in contact search is inert (Sana'; DROP TABLE ...)",
   "result": "PASS",
-  "detail": "status 200, matches=0"
+  "detail": "status 200, matches=0 (same as plain words: True, of 5 contacts)"
  },
  {
   "check": "SQLi in contact search is inert (%' UNION SELECT pa...)",
   "result": "PASS",
-  "detail": "status 200, matches=0"
+  "detail": "status 200, matches=0 (same as plain words: True, of 5 contacts)"
  },
  {
   "check": "contacts table intact after SQLi probes",

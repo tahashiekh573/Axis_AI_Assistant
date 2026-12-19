@@ -59,6 +59,14 @@ export function serverEnv() {
         "gemini-3-flash-preview",
         "gemini-3.5-flash-lite",
       ]),
+      /** Text-to-speech for the helper robot, tried in order (separate quotas). Plain text only: these models read instructions aloud. */
+      ttsModels: list("GEMINI_TTS_MODELS", [
+        "gemini-3.8-flash-lite-tts",
+        "gemini-3.8-flash-tts",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-2.5-flash-preview-tts",
+      ]),
+      ttsVoice: str("GEMINI_TTS_VOICE", "Sulafat"),
     },
     chatTimeoutMs: int("AI_CHAT_TIMEOUT_MS", 90_000),
     chatFirstChunkTimeoutMs: int("AI_CHAT_FIRST_CHUNK_TIMEOUT_MS", 45_000),

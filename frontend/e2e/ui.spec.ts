@@ -263,3 +263,28 @@ test("Sign-in screens show no Google / Microsoft buttons, and the OAuth routes f
   await page.goto("/api/auth/oauth/google/callback?code=x&state=y");
   await expect(page).toHaveURL(/\/login\?error=oauth_(state|not_configured)/);
 });
+
+test("helper robot answers in the user's language, reads the answer aloud and has voice controls", async ({ page }) => {
+  test.setTimeout(120_000);
+  await login(page, "a");
+  await page.evaluate(() => localStorage.removeItem("axis.helper.voice"));
+  await page.getByRole("button", { name: "Open Axis Helper" }).click();
+  const panel = page.getByRole("dialog", { name: "Axis Helper" });
+  await expect(panel).toBeVisible();
+  const voice = panel.getByRole("button", { name: "Turn voice off" });
+  await expect(voice).toHaveAttribute("aria-pressed", "true"); // voice is on by default
+
+  const ttsRequest = page.waitForRequest((r) => r.url().endsWith("/api/tts") && r.method() === "POST", { timeout: 60_000 });
+  await panel.getByLabel("Ask the helper").fill("Meetings kahan dekhun?");
+  await panel.getByRole("button", { name: "Send" }).click();
+  await expect(panel.getByRole("button", { name: /Read this answer aloud|Stop reading/ })).toBeVisible({ timeout: 60_000 });
+  await ttsRequest; // the finished answer is sent to the voice automatically
+  await expect(panel).toContainText(/Calendar/);
+  await page.screenshot({ path: path.join(SHOTS, "24-helper-voice.png") });
+
+  // Voice off is remembered and stops playback.
+  await voice.click();
+  await expect(panel.getByRole("button", { name: "Turn voice on" })).toHaveAttribute("aria-pressed", "false");
+  expect(await page.evaluate(() => localStorage.getItem("axis.helper.voice"))).toBe("off");
+  await page.evaluate(() => localStorage.removeItem("axis.helper.voice"));
+});

@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bot, Loader2, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { Bot, Loader2, RotateCcw, Send, Sparkles, Square, Volume2, VolumeX, X } from "lucide-react";
 import { Markdown } from "@/components/app/markdown";
+import { speak, stopSpeaking } from "@/lib/client/speech";
 import { cn } from "@/lib/utils";
 
 const SUGGESTIONS = [
@@ -32,6 +33,38 @@ export function HelpBot({ firstName }: { firstName: string }) {
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // Voice: answers are read aloud (natural Gemini voice, browser voice as fallback). On by default; the choice is remembered.
+  const [voiceOn, setVoiceOn] = useState(true);
+  const voiceRef = useRef(true);
+  const [speech, setSpeech] = useState<{ id: string; phase: "preparing" | "playing" } | null>(null);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("axis.helper.voice") !== "off";
+    voiceRef.current = saved;
+    setVoiceOn(saved); // eslint-disable-line react-hooks/set-state-in-effect -- restore the saved choice after hydration
+    return () => stopSpeaking();
+  }, []);
+
+  function play(id: string, text: string) {
+    void speak(text, {
+      onPreparing: () => setSpeech({ id, phase: "preparing" }),
+      onStart: () => setSpeech({ id, phase: "playing" }),
+      onEnd: () => setSpeech((cur) => (cur?.id === id ? null : cur)),
+    });
+  }
+
+  function toggleVoice() {
+    const next = !voiceOn;
+    voiceRef.current = next;
+    setVoiceOn(next);
+    localStorage.setItem("axis.helper.voice", next ? "on" : "off");
+    if (!next) stopSpeaking();
+  }
+
+  function close() {
+    stopSpeaking();
+    setOpen(false);
+  }
 
   const [transport] = useState(
     () =>
@@ -45,7 +78,15 @@ export function HelpBot({ firstName }: { firstName: string }) {
         }),
       }),
   );
-  const { messages, sendMessage, status, error, setMessages, stop } = useChat({ id: "axis-helper", transport });
+  const { messages, sendMessage, status, error, setMessages, stop } = useChat({
+    id: "axis-helper",
+    transport,
+    onFinish: ({ message, isAbort, isError }) => {
+      if (isAbort || isError || !voiceRef.current) return;
+      const text = textOf(message.parts as Part[]);
+      if (text) play(message.id, text);
+    },
+  });
   const busy = status === "submitted" || status === "streaming";
 
   useEffect(() => {
@@ -55,7 +96,12 @@ export function HelpBot({ firstName }: { firstName: string }) {
   useEffect(() => {
     if (!open) return;
     inputRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        stopSpeaking();
+        setOpen(false);
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -63,6 +109,7 @@ export function HelpBot({ firstName }: { firstName: string }) {
   function ask(text: string) {
     const t = text.trim();
     if (!t || busy) return;
+    stopSpeaking();
     setInput("");
     void sendMessage({ text: t }, { body: { pathname } });
   }
@@ -93,10 +140,24 @@ export function HelpBot({ firstName }: { firstName: string }) {
                 <p className="text-sm font-semibold leading-tight">Axis Helper</p>
                 <p className="text-xs text-muted-foreground">Ask me anything about this app</p>
               </div>
+              <button
+                type="button"
+                onClick={toggleVoice}
+                className={cn(
+                  "rounded-md p-1.5 hover:bg-accent",
+                  voiceOn ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                )}
+                aria-label={voiceOn ? "Turn voice off" : "Turn voice on"}
+                aria-pressed={voiceOn}
+                title={voiceOn ? "Voice on: answers are read aloud" : "Voice off"}
+              >
+                {voiceOn ? <Volume2 className="size-4" aria-hidden /> : <VolumeX className="size-4" aria-hidden />}
+              </button>
               {messages.length > 0 && (
                 <button
                   type="button"
                   onClick={() => {
+                    stopSpeaking();
                     stop();
                     setMessages([]);
                   }}
@@ -109,7 +170,7 @@ export function HelpBot({ firstName }: { firstName: string }) {
               )}
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={close}
                 className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
                 aria-label="Close helper"
               >
@@ -148,6 +209,30 @@ export function HelpBot({ firstName }: { firstName: string }) {
                 ) : (
                   <div key={m.id} className="mr-4 rounded-xl bg-muted px-3 py-2.5 [&_p]:my-1">
                     <Markdown text={text} />
+                    {!(busy && m.id === messages[messages.length - 1]?.id) && (
+                      <button
+                        type="button"
+                        onClick={() => (speech?.id === m.id ? stopSpeaking() : play(m.id, text))}
+                        className="mt-1.5 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+                        aria-label={speech?.id === m.id ? "Stop reading" : "Read this answer aloud"}
+                      >
+                        {speech?.id === m.id ? (
+                          speech.phase === "preparing" ? (
+                            <>
+                              <Loader2 className="size-3.5 animate-spin" aria-hidden /> Preparing voice…
+                            </>
+                          ) : (
+                            <>
+                              <Square className="size-3 fill-current" aria-hidden /> Stop
+                            </>
+                          )
+                        ) : (
+                          <>
+                            <Volume2 className="size-3.5" aria-hidden /> Listen
+                          </>
+                        )}
+                      </button>
+                    )}
                   </div>
                 );
               })}
@@ -202,14 +287,26 @@ export function HelpBot({ firstName }: { firstName: string }) {
 
       <motion.button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => (open ? close() : setOpen(true))}
         aria-label={open ? "Close Axis Helper" : "Open Axis Helper"}
         aria-expanded={open}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
         className="relative flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-primary to-violet-500 text-primary-foreground shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-ring/50"
       >
-        {!open && <span className="absolute inset-0 animate-ping rounded-full bg-primary/30 motion-reduce:hidden" aria-hidden />}
+        {!open && !speech && <span className="absolute inset-0 animate-ping rounded-full bg-primary/30 motion-reduce:hidden" aria-hidden />}
+        {speech?.phase === "playing" && (
+          <span className="absolute -top-1 left-1/2 flex h-3 -translate-x-1/2 items-end gap-0.5" aria-hidden>
+            {[0, 1, 2, 3].map((i) => (
+              <motion.span
+                key={i}
+                className="w-0.5 rounded-full bg-emerald-300"
+                animate={{ height: [3, 12, 5, 10, 3] }}
+                transition={{ repeat: Infinity, duration: 0.9, delay: i * 0.12, ease: "easeInOut" }}
+              />
+            ))}
+          </span>
+        )}
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
             <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>

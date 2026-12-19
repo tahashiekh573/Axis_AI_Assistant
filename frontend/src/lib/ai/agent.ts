@@ -9,6 +9,7 @@ import { serverEnv, type ProviderId } from "@/lib/server/env";
 import { buildInstructions, relevantCategories, type ClockInfo, type PlanState, type Preference } from "./prompts/system";
 import { providerOptions } from "./providers/manager";
 import { buildTools, type ToolContext } from "./tools";
+import { detectSpeechLang } from "@/lib/speech/text";
 
 export type StoredMessage = {
   id: string;
@@ -64,6 +65,12 @@ export function toModelMessages(messages: StoredMessage[]): ModelMessage[] {
   return out;
 }
 
+/** The language of the user's latest message (English, Roman Urdu or Urdu script). */
+export function replyLanguageOf(messages: StoredMessage[]) {
+  const last = [...messages].reverse().find((m) => m.role === "user")?.content_text?.trim();
+  return last ? detectSpeechLang(last) : undefined;
+}
+
 export async function loadTurnContext(token: string, conversationId: string, latestUserText: string, extractionIds: string[] = []) {
   const q = new URLSearchParams({ recent: "12" });
   for (const id of extractionIds) q.append("extraction_ids", id);
@@ -95,6 +102,7 @@ export function runAgentTurn(input: {
     plans: input.state.plans.filter((p) => p.status !== "DRAFT").slice(0, 6),
     cardExtractions: input.state.card_extractions,
     omittedMessages: input.state.omitted_message_count,
+    replyLanguage: replyLanguageOf(input.state.recent_messages),
   });
   const tools = buildTools(input.ctx);
   return streamText({

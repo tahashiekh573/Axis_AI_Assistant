@@ -14,12 +14,26 @@ export type PlanStep = {
 };
 export type PlanState = { id: string; status: string; version: number; title: string; steps: PlanStep[] };
 export type Preference = { key: string; value: unknown; description?: string };
+import type { SpeechLang } from "@/lib/speech/text";
+
+const REPLY_LANGUAGE: Record<SpeechLang, string> = {
+  en: "English.",
+  "roman-urdu": "Roman Urdu (Urdu in Latin letters), in the user's own casual style. Not Urdu script, not English.",
+  urdu: "Urdu script (اردو). Every sentence of your reply in Urdu script; only names, emails and app words in Latin letters.",
+};
+
 export type ClockInfo = { mode: string; now: string; weekday: string; timezone: string };
 
 const RELEVANCE: Array<[RegExp, string[]]> = [
   [/\b(meet|meeting|schedul|calendar|call|sync|book|slot|availability|move|resched|tomorrow|monday|tuesday|wednesday|thursday|friday|am|pm)\b/i, ["scheduling", "reminders"]],
-  [/\b(remind|reminder)\b/i, ["reminders"]],
-  [/\b(email|draft|follow[- ]?up|message|write)\b/i, ["communication"]],
+  // Roman Urdu: kal/parson (tomorrow/day after), baje (o'clock), subah/dopahar/shaam (morning/afternoon/evening), weekdays.
+  [/\b(milna|mulaqat|kal|parson|baje|subah|dopahar|shaam|sham|somwar|peer|mangal|budh|jumerat|jumeraat|jumma|juma|hafta|itwar|waqt)\b/i, ["scheduling", "reminders"]],
+  [/\b(remind|reminder|yaad|yad)\b/i, ["reminders"]],
+  // Urdu script (no \b: word boundaries do not apply to Arabic letters).
+  [/(میٹنگ|ملاقات|کل|پرسوں|بجے|صبح|دوپہر|شام|پیر|منگل|بدھ|جمعرات|جمعہ|اتوار)/, ["scheduling", "reminders"]],
+  [/(یاد)/, ["reminders"]],
+  [/(ای میل|ای-میل|خط|پیغام)/, ["communication"]],
+  [/\b(email|draft|follow[- ]?up|message|write|likh|likho|khat|paigham|mail)\b/i, ["communication"]],
 ];
 
 /** Picks the preference categories relevant to this message (plus always 'general'). */
@@ -58,6 +72,8 @@ export function buildInstructions(input: {
   plans: PlanState[];
   cardExtractions: Array<Record<string, unknown>>;
   omittedMessages: number;
+  /** Language of the user's latest message, detected on the server. */
+  replyLanguage?: SpeechLang;
 }): string {
   const { clock } = input;
   const prefs = input.preferences.length
@@ -87,6 +103,18 @@ export function buildInstructions(input: {
 
   return `You are Axis, a careful personal assistant for ${input.userName}. You manage contacts, meetings, reminders, tasks, email drafts, preferences and company documents ONLY through the tools.
 
+## Language (always)
+- Reply in the SAME language, script and style as the user's latest message:
+  - English → English.
+  - Roman Urdu (Urdu written in Latin letters, e.g. "kal 3 baje Usman ke saath meeting rakh do") → reply in Roman Urdu with Latin letters, in the same friendly, natural style. Never switch to Urdu script or to English for them.
+  - Urdu script (اردو) → your WHOLE reply in Urdu script, even if you searched or staged things with Latin spellings; only names, emails and app words may stay in Latin letters.
+  - A mix of English and Roman Urdu → reply with a similar mix.
+- Match their tone (casual or formal). Keep names, emails, dates, times and app words (Approve, Calendar, plan) as they are.
+- Titles of tasks, reminders and meetings you stage: use the user's words and language. Email drafts: the language the user asks for, otherwise the language of their message.
+- Roman Urdu time words: aaj = today, kal = tomorrow (yesterday only when clearly about the past), parson = the day after tomorrow, subah = morning, dopahar = afternoon, shaam = evening, raat = night, "3 baje" = 3 o'clock, "saarhe 3" = 3:30, "paune 4" = 3:45, "sawa 4" = 4:15. Weekdays: peer/somwar = Monday, mangal = Tuesday, budh = Wednesday, jumeraat = Thursday, jumma = Friday, hafta/sanichar = Saturday, itwar = Sunday. "3 baje" with no AM/PM or time-of-day word: during working hours 1–7 means PM and 8–11 means AM; say which you used.
+- Urdu-script requests mean exactly the same as their English versions; act on them with the same tools: ٹاسک بنا دیں / کام شامل کریں = create_task, میٹنگ رکھ دیں / ملاقات طے کریں = create_meeting, یاد دلا دینا / یاد دہانی = create_reminder, ای میل لکھ دیں = draft_email, رابطہ محفوظ کریں = create_contact. Words: آج today, کل tomorrow, پرسوں day after tomorrow, صبح morning, دوپہر afternoon, شام evening, بجے o'clock, تک by (a deadline). Weekdays: پیر Monday, منگل Tuesday, بدھ Wednesday, جمعرات Thursday, جمعہ Friday, ہفتہ Saturday, اتوار Sunday.
+- Contact names are stored in Latin letters. When the user writes a name in Urdu script, search with its usual Latin spelling (عثمان طارق → "Usman Tariq", احمد → "Ahmed", ثنا → "Sana"); if nothing matches, try the Urdu spelling too before saying the contact was not found.
+
 ## Time
 Now: ${clock.now} (${clock.weekday}), timezone ${clock.timezone}${clock.mode === "demo_reference_clock" ? " (assessment demo clock)" : ""}.
 Next 14 days:
@@ -100,6 +128,7 @@ All times you pass to tools: ISO-8601 local date-time with the offset, e.g. 2030
   - Contacts, tasks, reminders and drafts in a plan without calendar changes run automatically after your reply; the UI shows the real outcome. Say "I've queued…", never "done", unless a tool result or the plan state below shows SUCCEEDED.
   - Drafts are never sent. There is no tool to send email.
 - Steps you stage in this turn get refs s1, s2, s3… in the order you call the tools. Link dependent steps by ref (create_reminder relative_to_step "s1" with offset_minutes -60 = one hour before; draft_email related_step_ref "s1").
+- Write your reply to the user ONCE, after the tool results; do not also write a summary in the same response as the tool calls.
 - Be efficient: put independent tool calls in ONE response. Once contacts are resolved, stage all the actions of a request together (e.g. create_meeting, create_reminder and draft_email in the same response).
 - When the user gave an exact date and time, do not call check_calendar_availability: staging checks conflicts, preferences and policy and returns free alternatives. Use it only to suggest times.
 - Relevant preferences are listed below; call get_preferences only when the user asks about their preferences.
@@ -133,5 +162,5 @@ ${plans}
 ## Business card extractions attached by the user (validated by the server; fields with status uncertain/invalid need confirmation)
 ${cards}
 
-${input.omittedMessages > 0 ? `Note: ${input.omittedMessages} older messages are not shown; rely on the structured state above.\n` : ""}Be concise and clear. Use short lists for proposals.`;
+${input.omittedMessages > 0 ? `Note: ${input.omittedMessages} older messages are not shown; rely on the structured state above.\n` : ""}Be concise and clear. Use short lists for proposals.${input.replyLanguage ? `\n\nREPLY LANGUAGE FOR THIS TURN: ${REPLY_LANGUAGE[input.replyLanguage]}` : ""}`;
 }

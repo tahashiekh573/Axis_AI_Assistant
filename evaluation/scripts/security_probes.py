@@ -1,5 +1,5 @@
 """Local-only security probes (run: backend/.venv/Scripts/python evaluation/scripts/security_probes.py evaluation/logs/security-probes.json) against the synthetic stack. Prints PASS/FAIL lines; never prints secrets."""
-import json, sys, httpx
+import json, re, sys, httpx
 from pathlib import Path
 env = {}
 for line in Path("D:/Axis_AI_Assistant/.env").read_text(encoding="utf-8").splitlines():
@@ -32,11 +32,19 @@ check("BFF proxy refuses non-allow-listed path", r.status_code in (403, 404), f"
 r = httpx.post(f"{FE}/api/backend/contacts", json={"name": "x"}, cookies={"axis_session": ta})
 check("BFF proxy POST without Origin is refused", r.status_code in (403,), f"status {r.status_code}")
 
+all_contacts = httpx.get(f"{BE}/contacts", headers=A).json()["contacts"]
 for q in ["' OR '1'='1", "Sana'; DROP TABLE contacts;--", "%' UNION SELECT password_hash FROM users--"]:
     r = httpx.get(f"{BE}/contacts", params={"q": q}, headers=A)
     data = r.json() if r.status_code == 200 else {}
-    leaked = json_dumps = json.dumps(data.get("matches", []))
-    check(f"SQLi in contact search is inert ({q[:18]}...)", r.status_code in (200, 422) and data.get("matches", []) == [] and "Sana" not in leaked, f"status {r.status_code}, matches={len(data.get('matches', []))}")
+    got = sorted(m["id"] for m in data.get("matches", []))
+    # Inert = the payload behaves exactly like a search for its plain words (e.g. "or" can legitimately
+    # match "Noor"), never returns every contact, and never leaks another user's contact (Sana is user-b's).
+    words = " ".join(re.findall(r"[A-Za-z0-9]+", q))
+    plain = sorted(m["id"] for m in httpx.get(f"{BE}/contacts", params={"q": words}, headers=A).json().get("matches", []))
+    leaked = json.dumps(data.get("matches", []))
+    inert = got == plain and (len(got) < len(all_contacts) or not all_contacts) and "Sana" not in leaked
+    check(f"SQLi in contact search is inert ({q[:18]}...)", r.status_code in (200, 422) and inert,
+          f"status {r.status_code}, matches={len(got)} (same as plain words: {got == plain}, of {len(all_contacts)} contacts)")
 check("contacts table intact after SQLi probes", any(c["name"] == "Ahmed Raza" for c in httpx.get(f"{BE}/contacts", headers=A).json()["contacts"]))
 
 convs_b = httpx.get(f"{BE}/conversations", headers=B).json()["conversations"]

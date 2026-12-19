@@ -9,6 +9,7 @@ import { randomUUID } from "node:crypto";
 import { createUIMessageStream, createUIMessageStreamResponse, streamText, type ModelMessage } from "ai";
 import { z } from "zod";
 import { buildHelpInstructions, localAnswer } from "@/lib/ai/help/knowledge";
+import { detectSpeechLang } from "@/lib/speech/text";
 import { buildLanguageModel, providerOptions, resolveProvider, selectedProvider } from "@/lib/ai/providers/manager";
 import { BackendError } from "@/lib/server/backend";
 import { serverEnv } from "@/lib/server/env";
@@ -27,6 +28,12 @@ const Body = z.object({
     .min(1)
     .max(40),
 });
+
+const REPLY_LANG = {
+  en: "English.",
+  "roman-urdu": "Roman Urdu (Urdu in Latin letters), casual and friendly. Not Urdu script.",
+  urdu: "Urdu script (اردو).",
+} as const;
 
 const textOf = (parts: z.infer<typeof Part>[]) =>
   parts
@@ -87,7 +94,7 @@ export async function POST(req: Request) {
               model: resolved.model,
               fallbackModels: resolved.provider === "gemini" ? env.gemini.fallbackModels : [],
               clock: me.clock,
-            }),
+            }) + `\n\nREPLY LANGUAGE FOR THIS TURN: ${REPLY_LANG[detectSpeechLang(question)]}`,
             messages,
             maxRetries: 0, // the model chain already fails over; the offline guide is the last resort
             timeout: { totalMs: 45_000 },
