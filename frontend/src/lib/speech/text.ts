@@ -11,7 +11,10 @@ const ROMAN_URDU = new Set(
     "ka ki ke ko se par pe aur ya bhi nahi nahin na kya kyun kyon kaise kese kaisay kahan kab kitna kitne kuch sab " +
     "karna karo kar karein karen kiya kijiye dekh dekhein sakte sakti sakta raha rahi rahe gaya gayi hoga hogi ho " +
     "jab tab agar lekin magar phir abhi kal aaj parson subah shaam sham raat baje waqt din hafta mahina shukriya " +
-    "theek thik acha achha bohat bahut zaroor zaroori chahiye chahte wala wali walay liye liya diya dena lena batao bataen"
+    "theek thik acha achha bohat bahut zaroor zaroori chahiye chahte wala wali walay liye liya diya dena lena batao bataen " +
+    "saath sath kay kai mere meri mera mery tera teri uska unka unki iska inka hamein humein mujy mujhy mjhe nhi nai " +
+    "kr kro krdo krna krein kardo kardein karwa dein dijiye bana banao banado bnado rakh rakho rakhdo lagao laga lagado " +
+    "bhejo bhej likho likh dedo yahan wahan idhar udhar jaldi baad pehle haan jee"
   ).split(" "),
 );
 

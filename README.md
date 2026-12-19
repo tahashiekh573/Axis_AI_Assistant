@@ -93,7 +93,7 @@ No tool accepts a `user_id`. Identity always comes from the verified session.
 | Page | Purpose |
 |---|---|
 | Login | Sign in with username/password; link to *Create an account* |
-| Register | **Create an account**: full name, username, password, confirm password (validated in the browser and again on the server). Signs you in straight away |
+| Register | **Create an account**: full name, username, password, confirm password (validated in the browser and again on the server). Then sends you back to **Sign in** with the username filled in |
 | Dashboard | Real counts, upcoming meetings, plans that need attention, recent conversations, AI configuration |
 | AI Assistant | Chat with conversation sidebar, streaming, Markdown, copy, example requests, execution timeline, plan cards, business-card upload, retry |
 | Conversations | History with search and delete (with confirmation) |
@@ -199,7 +199,7 @@ Upload the image (PNG, JPEG or WebP, ≤ 5 MB; MIME type and magic bytes checked
    - rejects reserved and duplicate usernames (409 `USERNAME_TAKEN`);
    - rejects extra fields, so nobody can send `role: admin`;
    - rate limit: 5 sign-ups per minute per address.
-3. The account is created as a **member**. The password is stored as an Argon2id hash. The account gets its own copy of the company policy documents (never another user's private documents) and is signed in immediately (HTTP-only cookie). The browser then starts embedding those documents in the background.
+3. The account is created as a **member**. The password is stored as an Argon2id hash. The account gets its own copy of the company policy documents (never another user's private documents). The browser is **not** signed in: it returns to `/login?registered=<username>`, which shows "Account created" and fills in the username. On the server, after the response, the one-time registration session embeds those documents, then is revoked.
 4. A new account starts with no contacts, meetings or preferences, and can never see the demo users' data.
 5. Set `ALLOW_REGISTRATION=false` to allow existing accounts only.
 
@@ -408,7 +408,7 @@ Failure demo: on **Dev**, inject a failure for `create_reminder`, run a meeting 
 
 Isolation demo: sign in as `user-b` in a private window. None of user-a's data is visible.
 
-New-user demo: open http://localhost:3000/register, create an account with your name, and land on your own empty dashboard. The Knowledge Base already holds the company policies. Sign out, then sign in again with the new username.
+New-user demo: open http://localhost:3000/register, create an account with your name, and you return to the Sign in screen with your username filled in. Sign in with the new password to land on your own empty dashboard. The Knowledge Base already holds the company policies.
 
 The full recording script is in [docs/demo-script.md](docs/demo-script.md).
 

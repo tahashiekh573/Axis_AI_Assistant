@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from app.auth.deps import current_user, dev_tools_enabled, require_admin
 from app.auth.security import AuthContext
 from app.database.session import get_db
-from app.models.entities import FailureInjection
+from app.models.entities import Contact, FailureInjection, Meeting
 from app.security.audit import audit
 
 # Development only (absent in production) and admin only: with self-service registration, ordinary members
@@ -58,3 +58,30 @@ def create_injection(body: InjectionCreate, user: AuthContext = Depends(current_
 def clear_injections(user: AuthContext = Depends(current_user), db: Session = Depends(get_db, scope="function")):
     db.execute(delete(FailureInjection).where(FailureInjection.owner_id == user.user_id))
     return {"ok": True}
+
+
+class EvalCleanup(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    meeting_ids: list[str] = Field(default_factory=list, max_length=200)
+    contact_ids: list[str] = Field(default_factory=list, max_length=200)
+
+
+@router.post("/eval-cleanup", summary="(evaluation) Undo what a test case created: cancel meetings, remove contacts")
+def eval_cleanup(body: EvalCleanup, user: AuthContext = Depends(current_user), db: Session = Depends(get_db, scope="function")):
+    """Lets the evaluation runner leave the account as it found it, so repeated runs do not collide.
+
+    Owner-scoped: ids that belong to someone else are ignored. Seeded contacts are never removed.
+    """
+    cancelled = 0
+    for m in db.scalars(select(Meeting).where(Meeting.owner_id == user.user_id, Meeting.id.in_(body.meeting_ids))):
+        if m.status != "cancelled":
+            m.status = "cancelled"
+            cancelled += 1
+    removed = 0
+    for c in db.scalars(select(Contact).where(Contact.owner_id == user.user_id, Contact.id.in_(body.contact_ids),
+                                              Contact.source != "seed")):
+        db.delete(c)
+        removed += 1
+    audit(db, owner_id=user.user_id, action="eval_cleanup", details={"meetings_cancelled": cancelled, "contacts_removed": removed})
+    db.flush()
+    return {"meetings_cancelled": cancelled, "contacts_removed": removed}

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2, LockKeyhole } from "lucide-react";
+import { CheckCircle2, Loader2, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthLayout, Field, FormError, PasswordField, useOAuthError } from "@/components/app/auth-layout";
 import { api, ApiError } from "@/lib/client/api";
@@ -16,6 +16,18 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const oauthError = useOAuthError();
+  const [registered, setRegistered] = useState<string | null>(null);
+
+  // Coming from "Create account": show a success notice and fill in the new username.
+  useEffect(() => {
+    const u = new URLSearchParams(window.location.search).get("registered");
+    if (!u) return;
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setRegistered(u);
+    setUsername(u);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    document.getElementById("password")?.focus();
+  }, []);
 
   const userError = touched && !username.trim() ? "Enter your username." : null;
   const passError = touched && !password ? "Enter your password." : null;
@@ -38,8 +50,14 @@ export default function LoginPage() {
 
   return (
     <AuthLayout title="Sign in" subtitle="Sign in with your username, or one of the synthetic demo accounts.">
-      <form onSubmit={submit} noValidate className="mt-8 space-y-5">
-        <Field id="username" label="Username" value={username} onChange={setUsername} error={userError} autoComplete="username" autoFocus />
+      {registered && (
+        <div role="status" className="mt-6 flex items-start gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+          <span>Account created for <b>{registered}</b>. Sign in with your new password.</span>
+        </div>
+      )}
+      <form onSubmit={submit} noValidate className={registered ? "mt-5 space-y-5" : "mt-8 space-y-5"}>
+        <Field id="username" label="Username" value={username} onChange={setUsername} error={userError} autoComplete="username" autoFocus={!registered} />
         <PasswordField id="password" label="Password" value={password} onChange={setPassword} error={passError} autoComplete="current-password" />
         <FormError error={error ?? oauthError} />
         <Button type="submit" className="h-11 w-full text-sm" disabled={busy}>

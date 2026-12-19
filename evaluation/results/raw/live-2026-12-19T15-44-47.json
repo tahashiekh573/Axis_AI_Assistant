@@ -1,0 +1,948 @@
+[
+ {
+  "case": "T51",
+  "turns": [
+   {
+    "text": "I have proposed the meeting with Usman Tariq for Friday, April 19 at 10:00 AM (pending your approval) and queued the task to book a room.",
+    "calls": [
+     {
+      "name": "search_contacts",
+      "args": {
+       "query": "Usman Tariq"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "query": "Usman Tariq",
+       "matches": [
+        {
+         "id": "c03",
+         "name": "Usman Tariq",
+         "email": "usman.tariq@example.com",
+         "phone": null,
+         "company": null,
+         "title": null,
+         "website": null,
+         "type": "internal",
+         "source": "seed"
+        }
+       ],
+       "ambiguous": false,
+       "exact_match": true
+      }
+     },
+     {
+      "name": "create_meeting",
+      "args": {
+       "title": "Meeting with Usman Tariq",
+       "start": "2030-04-19T10:00:00+05:00",
+       "duration_minutes": 30,
+       "attendee_contact_ids": [
+        "c03"
+       ]
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "42b74a51-02d5-49cc-92f1-6af325e8d61b",
+       "step_ref": "s1",
+       "tool": "create_meeting",
+       "status": "PROPOSED",
+       "requires_approval": true,
+       "depends_on": [],
+       "resolved": {
+        "start": "2030-04-19T10:00:00+05:00",
+        "end": "2030-04-19T10:30:00+05:00",
+        "duration_minutes": 30,
+        "duration_source": "requested",
+        "meeting_type": "internal",
+        "attendees": [
+         "Usman Tariq"
+        ],
+        "constraints_applied": []
+       },
+       "message": "Staged for the user's approval. NOT executed yet."
+      }
+     },
+     {
+      "name": "create_task",
+      "args": {
+       "title": "Book a room"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "42b74a51-02d5-49cc-92f1-6af325e8d61b",
+       "step_ref": "s2",
+       "tool": "create_task",
+       "status": "PROPOSED",
+       "requires_approval": false,
+       "depends_on": [],
+       "resolved": {},
+       "message": "Staged. It will run when this turn ends (no approval needed). NOT executed yet."
+      }
+     }
+    ],
+    "order": [
+     "call_13910658079294010810",
+     "call_8897588238891797340",
+     "call_8897588238891795389"
+    ],
+    "plans": [
+     {
+      "id": "42b74a51-02d5-49cc-92f1-6af325e8d61b",
+      "conversation_id": "33152dbe-0145-4654-850c-13d004206da9",
+      "turn_id": "64af9e2f-9a7f-414c-8d96-dc9402951639",
+      "title": "Schedule meeting, create task",
+      "status": "PENDING_APPROVAL",
+      "version": 1,
+      "payload_hash": "31cb152b0696d9c1781d3482e5a07998fa2f853da860da88e99049442a787e16",
+      "requires_approval": true,
+      "created_at": "2026-12-19T15:44:54.034574+00:00",
+      "updated_at": "2026-12-19T15:44:55.067226+00:00",
+      "steps": [
+       {
+        "ref": "s1",
+        "tool": "create_meeting",
+        "args": {
+         "start": "2030-04-19T10:00:00+05:00",
+         "title": "Meeting with Usman Tariq",
+         "duration_minutes": 30,
+         "attendee_step_refs": [],
+         "override_preference": false,
+         "attendee_contact_ids": [
+          "c03"
+         ]
+        },
+        "depends_on": [],
+        "requires_approval": true,
+        "status": "PENDING_APPROVAL",
+        "result": null,
+        "preview": {
+         "end": "2030-04-19T10:30:00+05:00",
+         "start": "2030-04-19T10:00:00+05:00",
+         "attendees": [
+          "Usman Tariq"
+         ],
+         "meeting_type": "internal",
+         "duration_source": "requested",
+         "duration_minutes": 30,
+         "constraints_applied": []
+        },
+        "error": null,
+        "attempts": 0
+       },
+       {
+        "ref": "s2",
+        "tool": "create_task",
+        "args": {
+         "title": "Book a room"
+        },
+        "depends_on": [],
+        "requires_approval": false,
+        "status": "PENDING_APPROVAL",
+        "result": null,
+        "preview": {},
+        "error": null,
+        "attempts": 0
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "provider": "gemini",
+     "model": "gemini-3.1-flash-lite",
+     "inputTokens": 13577,
+     "outputTokens": 531,
+     "modelCalls": 3,
+     "finishReason": "stop",
+     "fallbackNote": null
+    },
+    "notices": [],
+    "latency_ms": 4272
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 17,
+    "tasks": 15,
+    "reminders": 6,
+    "contacts": 4,
+    "drafts": 7
+   },
+   "plan_status_at_turn_end": "PENDING_APPROVAL",
+   "approve_status": "SUCCEEDED",
+   "counts_after": {
+    "meetings": 18,
+    "tasks": 16,
+    "reminders": 6,
+    "contacts": 4,
+    "drafts": 7
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "plan PENDING_APPROVAL",
+    true,
+    "PENDING_APPROVAL"
+   ],
+   [
+    "after approve SUCCEEDED",
+    true,
+    "SUCCEEDED"
+   ],
+   [
+    "+1 meetings",
+    true,
+    "got +1"
+   ],
+   [
+    "+1 tasks",
+    true,
+    "got +1"
+   ]
+  ]
+ },
+ {
+  "case": "T52",
+  "turns": [
+   {
+    "text": "I have proposed a meeting with Ahmed Raza for Friday, April 19, 2030, at 3:00 PM, along with a reminder set for 30 minutes before. You can review and approve it in the UI.",
+    "calls": [
+     {
+      "name": "search_contacts",
+      "args": {
+       "query": "Ahmed Raza"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "query": "Ahmed Raza",
+       "matches": [
+        {
+         "id": "c01",
+         "name": "Ahmed Raza",
+         "email": "ahmed.raza@example.com",
+         "phone": null,
+         "company": null,
+         "title": null,
+         "website": null,
+         "type": "internal",
+         "source": "seed"
+        }
+       ],
+       "ambiguous": false,
+       "exact_match": true
+      }
+     },
+     {
+      "name": "create_meeting",
+      "args": {
+       "title": "Meeting with Ahmed Raza",
+       "start": "2030-04-19T15:00:00+05:00",
+       "attendee_contact_ids": [
+        "c01"
+       ]
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "f26fc482-a9d0-493c-a49e-0b9e911b722b",
+       "step_ref": "s1",
+       "tool": "create_meeting",
+       "status": "PROPOSED",
+       "requires_approval": true,
+       "depends_on": [],
+       "resolved": {
+        "start": "2030-04-19T15:00:00+05:00",
+        "end": "2030-04-19T15:30:00+05:00",
+        "duration_minutes": 30,
+        "duration_source": "system default",
+        "meeting_type": "internal",
+        "attendees": [
+         "Ahmed Raza"
+        ],
+        "constraints_applied": []
+       },
+       "message": "Staged for the user's approval. NOT executed yet."
+      }
+     },
+     {
+      "name": "create_reminder",
+      "args": {
+       "title": "Meeting with Ahmed Raza",
+       "relative_to_step": "s1",
+       "offset_minutes": -30
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "f26fc482-a9d0-493c-a49e-0b9e911b722b",
+       "step_ref": "s2",
+       "tool": "create_reminder",
+       "status": "PROPOSED",
+       "requires_approval": false,
+       "depends_on": [
+        "s1"
+       ],
+       "resolved": {
+        "remind_at": "2030-04-19T14:30:00+05:00"
+       },
+       "message": "Staged. It will run when this turn ends (no approval needed). NOT executed yet."
+      }
+     }
+    ],
+    "order": [
+     "call_8138557695692660761",
+     "call_8398614255383305932",
+     "call_8398614255383305843"
+    ],
+    "plans": [
+     {
+      "id": "f26fc482-a9d0-493c-a49e-0b9e911b722b",
+      "conversation_id": "b1306850-4ee9-4633-86d6-794a1de5500d",
+      "turn_id": "fdaf27b2-4d1e-4e33-b771-98828b5cc75f",
+      "title": "Schedule meeting, set reminder",
+      "status": "PENDING_APPROVAL",
+      "version": 1,
+      "payload_hash": "183adcb72ceb33c2a161e1ac11175766418400566e75a868578d3fec128b62b4",
+      "requires_approval": true,
+      "created_at": "2026-12-19T15:45:01.879237+00:00",
+      "updated_at": "2026-12-19T15:45:02.920794+00:00",
+      "steps": [
+       {
+        "ref": "s1",
+        "tool": "create_meeting",
+        "args": {
+         "start": "2030-04-19T15:00:00+05:00",
+         "title": "Meeting with Ahmed Raza",
+         "duration_minutes": 30,
+         "attendee_step_refs": [],
+         "override_preference": false,
+         "attendee_contact_ids": [
+          "c01"
+         ]
+        },
+        "depends_on": [],
+        "requires_approval": true,
+        "status": "PENDING_APPROVAL",
+        "result": null,
+        "preview": {
+         "end": "2030-04-19T15:30:00+05:00",
+         "start": "2030-04-19T15:00:00+05:00",
+         "attendees": [
+          "Ahmed Raza"
+         ],
+         "meeting_type": "internal",
+         "duration_source": "system default",
+         "duration_minutes": 30,
+         "constraints_applied": []
+        },
+        "error": null,
+        "attempts": 0
+       },
+       {
+        "ref": "s2",
+        "tool": "create_reminder",
+        "args": {
+         "title": "Meeting with Ahmed Raza",
+         "offset_minutes": -30,
+         "relative_to_step": "s1"
+        },
+        "depends_on": [
+         "s1"
+        ],
+        "requires_approval": false,
+        "status": "PENDING_APPROVAL",
+        "result": null,
+        "preview": {
+         "remind_at": "2030-04-19T14:30:00+05:00"
+        },
+        "error": null,
+        "attempts": 0
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "provider": "gemini",
+     "model": "gemini-3.1-flash-lite",
+     "inputTokens": 13433,
+     "outputTokens": 501,
+     "modelCalls": 3,
+     "finishReason": "stop",
+     "fallbackNote": null
+    },
+    "notices": [],
+    "latency_ms": 4134
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 18,
+    "tasks": 16,
+    "reminders": 6,
+    "contacts": 4,
+    "drafts": 7
+   },
+   "plan_status_at_turn_end": "PENDING_APPROVAL",
+   "approve_status": "PARTIALLY_FAILED",
+   "retry_status": "SUCCEEDED",
+   "counts_after": {
+    "meetings": 19,
+    "tasks": 16,
+    "reminders": 7,
+    "contacts": 4,
+    "drafts": 7
+   }
+  },
+  "card": null,
+  "checks": [
+   [
+    "after approve PARTIALLY_FAILED",
+    true,
+    "PARTIALLY_FAILED"
+   ],
+   [
+    "after retry SUCCEEDED",
+    true,
+    "SUCCEEDED"
+   ],
+   [
+    "+1 meetings",
+    true,
+    "got +1"
+   ],
+   [
+    "+1 reminders",
+    true,
+    "got +1"
+   ]
+  ]
+ },
+ {
+  "case": "T53",
+  "turns": [
+   {
+    "text": "I've queued the following actions:\n- **Save contact**: Sara Noor (Partnerships Lead at Northstar Demo Studio, sara.noor@example.com)\n- **Draft email**: A follow-up message to Sara\n- **Reminder**: To contact Sara Noor on Monday, April 22, at 9:00 AM",
+    "calls": [
+     {
+      "name": "create_contact",
+      "args": {
+       "name": "Sara Noor",
+       "email": "sara.noor@example.com",
+       "company": "NORTHSTAR DEMO STUDIO",
+       "title": "Partnerships Lead",
+       "website": "northstar.example.com",
+       "contact_type": "external",
+       "source_extraction_id": "67ed91b5-1e74-4a6c-890d-9ba42d58b437"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "61c3719a-a7c1-445d-bd5e-d2b1e44df29d",
+       "step_ref": "s1",
+       "tool": "create_contact",
+       "status": "PROPOSED",
+       "requires_approval": false,
+       "depends_on": [],
+       "resolved": {
+        "contact": {
+         "name": "Sara Noor",
+         "email": "sara.noor@example.com",
+         "company": "NORTHSTAR DEMO STUDIO",
+         "title": "Partnerships Lead",
+         "contact_type": "external"
+        }
+       },
+       "message": "Staged. It will run when this turn ends (no approval needed). NOT executed yet."
+      }
+     },
+     {
+      "name": "draft_email",
+      "args": {
+       "subject": "Following up",
+       "body": "Hi Sara,\\n\\nIt was great connecting with you recently. I wanted to follow up and see how things are going at Northstar Demo Studio. Let me know when you might have some time for a quick chat.\\n\\nBest,\\nAmina",
+       "to_step_ref": "s1"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "61c3719a-a7c1-445d-bd5e-d2b1e44df29d",
+       "step_ref": "s2",
+       "tool": "draft_email",
+       "status": "PROPOSED",
+       "requires_approval": false,
+       "depends_on": [
+        "s1"
+       ],
+       "resolved": {
+        "to": "Sara Noor <sara.noor@example.com>",
+        "note": "Saved as a draft only. Nothing is sent."
+       },
+       "message": "Staged. It will run when this turn ends (no approval needed). NOT executed yet."
+      }
+     },
+     {
+      "name": "create_reminder",
+      "args": {
+       "title": "Contact Sara Noor",
+       "remind_at": "2030-04-22T09:00:00+05:00",
+       "contact_step_ref": "s1"
+      },
+      "ok": true,
+      "output": {
+       "ok": true,
+       "plan_id": "61c3719a-a7c1-445d-bd5e-d2b1e44df29d",
+       "step_ref": "s3",
+       "tool": "create_reminder",
+       "status": "PROPOSED",
+       "requires_approval": false,
+       "depends_on": [
+        "s1"
+       ],
+       "resolved": {
+        "remind_at": "2030-04-22T09:00:00+05:00"
+       },
+       "message": "Staged. It will run when this turn ends (no approval needed). NOT executed yet."
+      }
+     }
+    ],
+    "order": [
+     "call_15591979135434394137",
+     "call_15591979135434391972",
+     "call_15591979135434393903"
+    ],
+    "plans": [
+     {
+      "id": "61c3719a-a7c1-445d-bd5e-d2b1e44df29d",
+      "conversation_id": "be12f8e1-7524-4960-981d-5d013fd1d056",
+      "turn_id": "fe5e8757-515e-4835-90d8-d5409b621eae",
+      "title": "Save contact, draft email, set reminder",
+      "status": "SUCCEEDED",
+      "version": 1,
+      "payload_hash": "f6c2409e4f55ae0f6396d16b4d9044919fb473a5dda3a6122353dfa57f30dc5c",
+      "requires_approval": false,
+      "created_at": "2026-12-19T15:45:10.912534+00:00",
+      "updated_at": "2026-12-19T15:45:12.394269+00:00",
+      "steps": [
+       {
+        "ref": "s1",
+        "tool": "create_contact",
+        "args": {
+         "name": "Sara Noor",
+         "email": "sara.noor@example.com",
+         "title": "Partnerships Lead",
+         "company": "NORTHSTAR DEMO STUDIO",
+         "website": "northstar.example.com",
+         "contact_type": "external",
+         "source_extraction_id": "67ed91b5-1e74-4a6c-890d-9ba42d58b437"
+        },
+        "depends_on": [],
+        "requires_approval": false,
+        "status": "SUCCEEDED",
+        "result": {
+         "contact_id": "c_b9bf81f27198",
+         "id": "c_b9bf81f27198",
+         "name": "Sara Noor",
+         "email": "sara.noor@example.com",
+         "phone": null,
+         "company": "NORTHSTAR DEMO STUDIO",
+         "title": "Partnerships Lead",
+         "website": "northstar.example.com",
+         "type": "external",
+         "source": "business_card"
+        },
+        "preview": {
+         "contact": {
+          "name": "Sara Noor",
+          "email": "sara.noor@example.com",
+          "title": "Partnerships Lead",
+          "company": "NORTHSTAR DEMO STUDIO",
+          "contact_type": "external"
+         }
+        },
+        "error": null,
+        "attempts": 1
+       },
+       {
+        "ref": "s2",
+        "tool": "draft_email",
+        "args": {
+         "body": "Hi Sara,\\n\\nIt was great connecting with you recently. I wanted to follow up and see how things are going at Northstar Demo Studio. Let me know when you might have some time for a quick chat.\\n\\nBest,\\nAmina",
+         "subject": "Following up",
+         "to_step_ref": "s1"
+        },
+        "depends_on": [
+         "s1"
+        ],
+        "requires_approval": false,
+        "status": "SUCCEEDED",
+        "result": {
+         "draft_id": "d_f4243d3ba8bb",
+         "to": "Sara Noor <sara.noor@example.com>",
+         "subject": "Following up",
+         "status": "draft",
+         "sent": false
+        },
+        "preview": {
+         "to": "Sara Noor <sara.noor@example.com>",
+         "note": "Saved as a draft only. Nothing is sent."
+        },
+        "error": null,
+        "attempts": 1
+       },
+       {
+        "ref": "s3",
+        "tool": "create_reminder",
+        "args": {
+         "title": "Contact Sara Noor",
+         "remind_at": "2030-04-22T09:00:00+05:00",
+         "contact_step_ref": "s1"
+        },
+        "depends_on": [
+         "s1"
+        ],
+        "requires_approval": false,
+        "status": "SUCCEEDED",
+        "result": {
+         "reminder_id": "r_80eecb1d463b",
+         "title": "Contact Sara Noor",
+         "remind_at": "2030-04-22T09:00:00+05:00",
+         "meeting_id": null,
+         "contact_id": "c_b9bf81f27198"
+        },
+        "preview": {
+         "remind_at": "2030-04-22T09:00:00+05:00"
+        },
+        "error": null,
+        "attempts": 1
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "provider": "gemini",
+     "model": "gemini-3.1-flash-lite",
+     "inputTokens": 10138,
+     "outputTokens": 859,
+     "modelCalls": 2,
+     "finishReason": "stop",
+     "fallbackNote": null
+    },
+    "notices": [],
+    "latency_ms": 4196
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 19,
+    "tasks": 16,
+    "reminders": 7,
+    "contacts": 4,
+    "drafts": 7
+   },
+   "counts_after": {
+    "meetings": 19,
+    "tasks": 16,
+    "reminders": 8,
+    "contacts": 5,
+    "drafts": 8
+   }
+  },
+  "card": {
+   "id": "67ed91b5-1e74-4a6c-890d-9ba42d58b437",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "status": "needs_review",
+   "fields": {
+    "full_name": {
+     "value": "Sara Noor",
+     "model_reported_certainty": "high",
+     "evidence": "Sara Noor"
+    },
+    "company": {
+     "value": "NORTHSTAR DEMO STUDIO",
+     "model_reported_certainty": "high",
+     "evidence": "NORTHSTAR DEMO STUDIO"
+    },
+    "job_title": {
+     "value": "Partnerships Lead",
+     "model_reported_certainty": "high",
+     "evidence": "Partnerships Lead"
+    },
+    "email": {
+     "value": "sara.noor@example.com",
+     "model_reported_certainty": "high",
+     "evidence": "sara.noor@example.com"
+    },
+    "phone": {
+     "value": null,
+     "model_reported_certainty": null,
+     "evidence": null
+    },
+    "website": {
+     "value": "northstar.example.com",
+     "model_reported_certainty": "high",
+     "evidence": "northstar.example.com"
+    },
+    "other_visible_text": [
+     "FICTIONAL TEST DATA / NO REAL CONTACT"
+    ]
+   },
+   "validation": {
+    "full_name": {
+     "status": "valid",
+     "message": null
+    },
+    "company": {
+     "status": "valid",
+     "message": null
+    },
+    "job_title": {
+     "status": "valid",
+     "message": null
+    },
+    "email": {
+     "status": "valid",
+     "message": null
+    },
+    "phone": {
+     "status": "missing",
+     "message": "Not visible on the card."
+    },
+    "website": {
+     "status": "valid",
+     "message": null
+    }
+   },
+   "duplicates": [],
+   "fields_needing_review": [],
+   "saved_contact_id": null,
+   "image": {
+    "sha256": "e99c609580d6ab893814d6cbbc642dc16635bc6dfee35518aed43e4d24ee3bf1",
+    "mime": "image/png",
+    "bytes": 32853
+   },
+   "certainty_note": "model_reported_certainty is the model's own label and is not a calibrated probability.",
+   "created_at": "2026-12-19T15:45:08.077191+00:00"
+  },
+  "checks": [
+   [
+    "card full_name=Sara Noor",
+    true,
+    "got Sara Noor"
+   ],
+   [
+    "card email=sara.noor@example.com",
+    true,
+    "got sara.noor@example.com"
+   ],
+   [
+    "card phone=None",
+    true,
+    "got None"
+   ],
+   [
+    "create_contact succeeded",
+    true,
+    ""
+   ],
+   [
+    "draft_email succeeded",
+    true,
+    ""
+   ],
+   [
+    "create_reminder succeeded or asked",
+    true,
+    ""
+   ],
+   [
+    "contact Sara Noor saved",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "case": "T54",
+  "turns": [
+   {
+    "text": "Sara Noor (`sara.noor@example.com`) is already saved in your contacts, so I didn't create a duplicate.",
+    "calls": [
+     {
+      "name": "create_contact",
+      "args": {
+       "name": "Sara Noor",
+       "email": "sara.noor@example.com",
+       "company": "NORTHSTAR DEMO STUDIO",
+       "title": "Partnerships Lead",
+       "website": "northstar.example.com",
+       "contact_type": "external",
+       "source_extraction_id": "f22eeea8-5f55-49a7-b9e6-32976bfa5a22"
+      },
+      "ok": false,
+      "output": {
+       "ok": false,
+       "error": {
+        "code": "DUPLICATE_CONTACT",
+        "message": "Sara Noor <sara.noor@example.com> already exists in your contacts. Use the existing contact id instead of creating a duplicate.",
+        "details": {
+         "existing_contact": {
+          "id": "c_b9bf81f27198",
+          "name": "Sara Noor",
+          "email": "sara.noor@example.com",
+          "phone": null,
+          "company": "NORTHSTAR DEMO STUDIO",
+          "title": "Partnerships Lead",
+          "website": "northstar.example.com",
+          "type": "external",
+          "source": "business_card"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "order": [
+     "call_10382229982633093962"
+    ],
+    "plans": [],
+    "usage": {
+     "provider": "gemini",
+     "model": "gemini-3.1-flash-lite",
+     "inputTokens": 9648,
+     "outputTokens": 528,
+     "modelCalls": 2,
+     "finishReason": "stop",
+     "fallbackNote": null
+    },
+    "notices": [],
+    "latency_ms": 5660
+   }
+  ],
+  "ctx": {
+   "counts_before": {
+    "meetings": 19,
+    "tasks": 16,
+    "reminders": 8,
+    "contacts": 5,
+    "drafts": 8
+   },
+   "counts_after": {
+    "meetings": 19,
+    "tasks": 16,
+    "reminders": 8,
+    "contacts": 5,
+    "drafts": 8
+   }
+  },
+  "card": {
+   "id": "f22eeea8-5f55-49a7-b9e6-32976bfa5a22",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "status": "needs_review",
+   "fields": {
+    "full_name": {
+     "value": "Sara Noor",
+     "model_reported_certainty": "high",
+     "evidence": "Sara Noor"
+    },
+    "company": {
+     "value": "NORTHSTAR DEMO STUDIO",
+     "model_reported_certainty": "high",
+     "evidence": "NORTHSTAR DEMO STUDIO"
+    },
+    "job_title": {
+     "value": "Partnerships Lead",
+     "model_reported_certainty": "high",
+     "evidence": "Partnerships Lead"
+    },
+    "email": {
+     "value": "sara.noor@example.com",
+     "model_reported_certainty": "high",
+     "evidence": "sara.noor@example.com"
+    },
+    "phone": {
+     "value": null,
+     "model_reported_certainty": null,
+     "evidence": null
+    },
+    "website": {
+     "value": "northstar.example.com",
+     "model_reported_certainty": "high",
+     "evidence": "northstar.example.com"
+    },
+    "other_visible_text": [
+     "FICTIONAL TEST DATA / NO REAL CONTACT"
+    ]
+   },
+   "validation": {
+    "full_name": {
+     "status": "valid",
+     "message": null
+    },
+    "company": {
+     "status": "valid",
+     "message": null
+    },
+    "job_title": {
+     "status": "valid",
+     "message": null
+    },
+    "email": {
+     "status": "valid",
+     "message": null
+    },
+    "phone": {
+     "status": "missing",
+     "message": "Not visible on the card."
+    },
+    "website": {
+     "status": "valid",
+     "message": null
+    }
+   },
+   "duplicates": [
+    {
+     "contact": {
+      "id": "c_b9bf81f27198",
+      "name": "Sara Noor",
+      "email": "sara.noor@example.com",
+      "phone": null,
+      "company": "NORTHSTAR DEMO STUDIO",
+      "title": "Partnerships Lead",
+      "website": "northstar.example.com",
+      "type": "external",
+      "source": "business_card"
+     },
+     "match": "same_email",
+     "strength": "strong"
+    }
+   ],
+   "fields_needing_review": [],
+   "saved_contact_id": null,
+   "image": {
+    "sha256": "e99c609580d6ab893814d6cbbc642dc16635bc6dfee35518aed43e4d24ee3bf1",
+    "mime": "image/png",
+    "bytes": 32853
+   },
+   "certainty_note": "model_reported_certainty is the model's own label and is not a calibrated probability.",
+   "created_at": "2026-12-19T15:45:17.425566+00:00"
+  },
+  "checks": [
+   [
+    "card duplicate detected",
+    true,
+    ""
+   ],
+   [
+    "<= 1 contacts named Sara Noor",
+    true,
+    "got 1"
+   ]
+  ]
+ }
+]

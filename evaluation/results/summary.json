@@ -1,8 +1,9 @@
 {
- "generated_at": "2026-12-18T18-51-51",
+ "generated_at": "2026-12-19T15-44-47",
  "by_mode": {
   "deterministic": {
-   "PASS": 35
+   "PASS": 32,
+   "NOT RUN": 3
   },
   "live_gemini": {
    "PASS": 19

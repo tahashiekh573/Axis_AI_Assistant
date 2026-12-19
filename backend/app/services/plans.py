@@ -166,6 +166,14 @@ def validate_step(db: Session, owner: str, tool: str, args: dict, prior: dict[st
                 f"{strong[0]['contact']['name']} <{strong[0]['contact']['email']}> already exists in your contacts. "
                 "Use the existing contact id instead of creating a duplicate.",
                 code="DUPLICATE_CONTACT", details={"existing_contact": strong[0]["contact"]})
+        same_name = [d for d in dupes if d["match"] == "same_name"]
+        if same_name and not args.get("email"):
+            # Without an email there is nothing to tell the two apart: reuse the existing contact.
+            existing = same_name[0]["contact"]
+            raise ConflictError(
+                f"{existing['name']} is already in your contacts (id {existing['id']}). Use attendee_contact_ids / "
+                "contact_id / to_contact_id with this id instead of creating the contact again.",
+                code="DUPLICATE_CONTACT", details={"existing_contact": existing})
         if dupes:
             resolved["possible_duplicates"] = dupes
         if args.get("source_extraction_id"):

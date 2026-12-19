@@ -7,6 +7,8 @@ describe("detectSpeechLang", () => {
     expect(detectSpeechLang("You can see your meetings on the Calendar page.")).toBe("en");
     expect(detectSpeechLang("Aap apni meetings Calendar page par dekh sakte hain.")).toBe("roman-urdu");
     expect(detectSpeechLang("kal 3 baje meeting rakh do")).toBe("roman-urdu");
+    expect(detectSpeechLang("husnain kay saath purpose interview")).toBe("roman-urdu");
+    expect(detectSpeechLang("mere meeting schedule kr do kal 8pm ki")).toBe("roman-urdu");
     expect(detectSpeechLang("آپ اپنی میٹنگز کیلنڈر پر دیکھ سکتے ہیں")).toBe("urdu");
   });
   it("does not mistake English with one common word for Roman Urdu", () => {

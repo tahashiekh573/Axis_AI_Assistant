@@ -196,3 +196,16 @@ def test_card_rejects_bad_mime_and_size(client, user_a):
     p = _card_payload()
     p["image_bytes"] = 50 * 1024 * 1024
     assert client.post("/card-extractions", headers=user_a, json=p).status_code == 422
+
+
+def test_name_only_contact_is_not_created_twice(client, user_a, conversation):
+    """A person saved without an email (e.g. "meeting with Husnain") is reused, not duplicated, on a later turn."""
+    stage(client, user_a, conversation, "n1", "create_contact", {"name": "Husnain Raza"})
+    assert finalize(client, user_a, conversation, "n1")["status"] == "SUCCEEDED"
+    r = stage(client, user_a, conversation, "n2", "create_contact", {"name": "husnain  raza"})
+    assert r.status_code == 409
+    err = r.json()["error"]
+    assert err["code"] == "DUPLICATE_CONTACT" and err["details"]["existing_contact"]["name"] == "Husnain Raza"
+    # With a distinguishing email a second person of the same name is still allowed.
+    r = stage(client, user_a, conversation, "n3", "create_contact", {"name": "Husnain Raza", "email": "h.raza2@example.com"})
+    assert r.status_code == 200, r.text

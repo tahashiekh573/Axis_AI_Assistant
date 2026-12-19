@@ -67,8 +67,16 @@ export function toModelMessages(messages: StoredMessage[]): ModelMessage[] {
 
 /** The language of the user's latest message (English, Roman Urdu or Urdu script). */
 export function replyLanguageOf(messages: StoredMessage[]) {
-  const last = [...messages].reverse().find((m) => m.role === "user")?.content_text?.trim();
-  return last ? detectSpeechLang(last) : undefined;
+  const users = messages.filter((m) => m.role === "user").map((m) => m.content_text?.trim() ?? "").filter(Boolean);
+  const last = users.at(-1);
+  if (!last) return undefined;
+  const lang = detectSpeechLang(last);
+  // A very short answer ("Husnain", "ok", "3 PM") carries no language signal: keep the language of the conversation.
+  if (lang === "en" && last.split(/\s+/).length <= 3 && users.length > 1) {
+    const prev = detectSpeechLang(users.at(-2)!);
+    if (prev !== "en") return prev;
+  }
+  return lang;
 }
 
 export async function loadTurnContext(token: string, conversationId: string, latestUserText: string, extractionIds: string[] = []) {
@@ -81,6 +89,22 @@ export async function loadTurnContext(token: string, conversationId: string, lat
   const cats = relevantCategories(latestUserText);
   const preferences = prefs.preferences.filter((p) => cats.includes(p.key.split(".")[0]));
   return { state, preferences };
+}
+
+/**
+ * True when the latest user message clearly asks for an action (create / schedule / remind / draft / save ...).
+ * Used to require at least one tool call on the first step, so the model cannot claim "done" without acting.
+ */
+const ACTION_RE = new RegExp(
+  [
+    "\\b(schedule|reschedule|book|set ?up|arrange|add|create|remind|draft|save (this|the|a|my)|make (a|an)|move|cancel|delete|forget|put)\\b",
+    "\\b(bana ?do|banado|bnado|bana ?dein|bana ?dain|laga ?do|lagado|laga ?dein|rakh ?do|rakhdo|rakh ?dein|kar ?do|kardo|kr ?do|krdo|kar ?dein|kardein|likh ?do|likh ?dein|bhej ?do|save kar|yaad dila|draft kar|schedule kar|schedule kr)\\b",
+    "(بنا دیں|بنا دو|لگا دیں|لگا دو|رکھ دیں|رکھ دو|کر دیں|کر دو|لکھ دیں|لکھ دو|یاد دلا|محفوظ کر)",
+  ].join("|"),
+  "i",
+);
+export function isActionRequest(text: string | undefined): boolean {
+  return !!text && ACTION_RE.test(text);
 }
 
 export function runAgentTurn(input: {
@@ -105,12 +129,16 @@ export function runAgentTurn(input: {
     replyLanguage: replyLanguageOf(input.state.recent_messages),
   });
   const tools = buildTools(input.ctx);
+  const lastUser = [...input.state.recent_messages].reverse().find((m) => m.role === "user")?.content_text;
+  const mustAct = isActionRequest(lastUser);
   return streamText({
     model: input.model,
     instructions,
     messages: toModelMessages(input.state.recent_messages),
     tools,
     stopWhen: isStepCount(env.maxAgentSteps), // bounded tool loop
+    // An action request must start with a tool call (search, check or stage); later steps are free to answer.
+    prepareStep: ({ stepNumber }) => (mustAct && stepNumber === 0 ? { toolChoice: "required" } : undefined),
     maxRetries: 1, // the model chain already fails over between models; one SDK retry on top
     // totalMs bounds the whole multi-step turn; firstChunkMs fails fast (per step) when the
     // provider accepts the request but never starts streaming, instead of hanging until totalMs.

@@ -74,7 +74,7 @@ test("a meeting plan runs only after the user approves it in the UI", async ({ p
   });
 
   // Nothing exists before approval.
-  let meetings = await backend<{ meetings: Array<{ title: string }> }>(request, token, "GET", "/meetings");
+  let meetings = await backend<{ meetings: Array<{ id: string; title: string }> }>(request, token, "GET", "/meetings");
   expect(meetings.meetings.some((m) => m.title === title)).toBe(false);
 
   await page.goto(`/assistant?c=${conv}`);
@@ -85,7 +85,11 @@ test("a meeting plan runs only after the user approves it in the UI", async ({ p
   await expect(card).toHaveAttribute("data-plan-status", "SUCCEEDED");
 
   meetings = await backend(request, token, "GET", "/meetings");
-  expect(meetings.meetings.filter((m) => m.title === title)).toHaveLength(1);
+  const booked = meetings.meetings.filter((m) => m.title === title);
+  expect(booked).toHaveLength(1);
+  // Leave the demo account as it was: cancel the test meeting and remove the test conversation.
+  await backend(request, token, "POST", "/dev/eval-cleanup", { meeting_ids: booked.map((m) => m.id) });
+  await backend(request, token, "DELETE", `/conversations/${conv}`);
 
   // user-b cannot see or approve user-a's plan.
   const other = await request.post(`${process.env.E2E_BASE_URL ?? "http://localhost:3000"}/api/auth/login`, {
@@ -128,4 +132,5 @@ test("an edited plan needs re-approval and old approvals are rejected", async ({
 
   await card.getByRole("button", { name: "Reject" }).click();
   await expect(card).toHaveAttribute("data-plan-status", "REJECTED");
+  await backend(request, token, "DELETE", `/conversations/${conv}`);
 });

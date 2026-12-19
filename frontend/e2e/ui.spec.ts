@@ -193,9 +193,7 @@ test("keyboard: the login form can be completed with the keyboard only", async (
   await expect(page.getByRole("alert")).toBeVisible();
 });
 
-test("a new person can register with their name, is signed in, and sees only their own data", async ({ page }) => {
-  // Registration starts knowledge indexing in the background; stub it so this test makes no AI provider call.
-  await page.route("**/api/knowledge/index", (r) => r.fulfill({ status: 200, contentType: "application/json", body: '{"stored":0}' }));
+test("a new person can register with their name, is sent back to sign in, and sees only their own data", async ({ page }) => {
   const username = `e2e-${Date.now().toString(36)}`;
   await page.goto("/login");
   await page.getByRole("link", { name: "Create an account" }).click();
@@ -213,6 +211,17 @@ test("a new person can register with their name, is signed in, and sees only the
   await expect(page.getByText("Passwords do not match.")).toBeVisible();
   await page.getByLabel("Confirm password").fill("garden-lamp-42");
   await page.getByRole("button", { name: "Create account" }).click();
+
+  // Registering does not sign in: back to the sign-in screen, username filled, password focused.
+  await expect(page).toHaveURL(/\/login\?registered=/);
+  await expect(page.getByRole("status").filter({ hasText: "Account created" })).toBeVisible();
+  await expect(page.getByLabel("Username", { exact: true })).toHaveValue(username);
+  await expect(page.getByLabel("Password", { exact: true })).toBeFocused();
+  await page.goto("/dashboard");
+  await expect(page).toHaveURL(/\/login/); // no session yet
+  await page.getByLabel("Username", { exact: true }).fill(username);
+  await page.getByLabel("Password", { exact: true }).fill("garden-lamp-42");
+  await page.getByRole("button", { name: "Sign in" }).click();
 
   await expect(page).toHaveURL(/\/dashboard/);
   await expect(page.getByRole("heading", { name: /Welcome back, Zara/ })).toBeVisible();

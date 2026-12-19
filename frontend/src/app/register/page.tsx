@@ -30,11 +30,10 @@ export default function RegisterPage() {
     setBusy(true);
     setError(null);
     try {
-      await api("/api/auth/register", { body: { display_name: name.trim(), username: username.trim().toLowerCase(), password } });
-      // Embed the copied company documents in the background so knowledge search works; failures are shown on the Knowledge page.
-      void fetch("/api/knowledge/index", { method: "POST" }).catch(() => undefined);
-      router.replace("/dashboard");
-      router.refresh();
+      const u = username.trim().toLowerCase();
+      await api("/api/auth/register", { body: { display_name: name.trim(), username: u, password } });
+      // Account created: go back to the sign-in screen with the username filled in.
+      router.replace(`/login?registered=${encodeURIComponent(u)}`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Registration failed. Check that the application is running.");
       setBusy(false);
@@ -42,7 +41,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthLayout title="Create your account" subtitle="Register with your name, then you are signed in straight away.">
+    <AuthLayout title="Create your account" subtitle="Register with your name, then sign in with your new username and password.">
       <form onSubmit={submit} noValidate className="mt-8 space-y-4">
         <Field id="name" label="Full name" value={name} onChange={setName} error={show("name")} autoComplete="name" autoFocus />
         <Field id="username" label="Username" value={username} onChange={(v) => setUsername(v.toLowerCase())} error={show("username")}

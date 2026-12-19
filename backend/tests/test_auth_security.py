@@ -206,3 +206,14 @@ def test_dev_router_absent_in_production(monkeypatch):
     s = Settings(app_env="production", demo_mode=True, jwt_secret="z" * 40)
     assert s.dev_tools_enabled is False
     _ = _login  # helper import used elsewhere
+
+
+def test_dev_eval_cleanup_only_touches_own_non_seed_rows(client, user_a, user_b):
+    created = client.post("/contacts", headers=user_a, json={"name": "Eval Person", "email": "eval.person@example.com"}).json()
+    cid = created.get("id") or created["contact"]["id"]
+    r = client.post("/dev/eval-cleanup", headers=user_a, json={"meeting_ids": ["m01"], "contact_ids": [cid, "c01", "c05"]})
+    assert r.status_code == 200
+    assert r.json() == {"meetings_cancelled": 1, "contacts_removed": 1}  # c01 is seed data, c05 belongs to user-b
+    names = {c["name"] for c in client.get("/contacts", headers=user_a).json()["contacts"]}
+    assert "Eval Person" not in names and "Ahmed Raza" in names
+    assert client.post("/dev/eval-cleanup", headers=user_b, json={}).status_code == 403  # members: no dev tools

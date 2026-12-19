@@ -310,7 +310,30 @@ def evaluate(case: dict, turns: list[dict], ctx: dict, c: Client) -> list[tuple[
     return results
 
 
+def _owned_ids(c: Client) -> tuple[set[str], set[str]]:
+    meetings = {m["id"] for m in c.api("GET", "meetings")[1]["meetings"] if m.get("status") != "cancelled"}
+    contacts = {x["id"] for x in c.api("GET", "contacts")[1]["contacts"]}
+    return meetings, contacts
+
+
 def run_live_case(case: dict, c: Client) -> tuple[dict, dict]:
+    """Runs one live case, then undoes what it created (meetings, contacts) so the next run starts clean.
+
+    Without this, a meeting booked by one run makes the same request conflict in the next run.
+    """
+    meetings_before, contacts_before = _owned_ids(c)
+    try:
+        return _run_live_case(case, c)
+    finally:
+        try:
+            meetings_after, contacts_after = _owned_ids(c)
+            c.api("POST", "dev/eval-cleanup", {"meeting_ids": sorted(meetings_after - meetings_before),
+                                                "contact_ids": sorted(contacts_after - contacts_before)})
+        except Exception as e:  # cleanup must never hide the case result
+            print(f"    (cleanup skipped: {e})")
+
+
+def _run_live_case(case: dict, c: Client) -> tuple[dict, dict]:
     reset_user_state(c)
     ctx: dict = {}
     extraction_ids: list[str] = []
